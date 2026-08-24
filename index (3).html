@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Prithwish Ghosh</title>
+<meta name="description" content="Prithwish Ghosh — computer engineering undergraduate. Machine learning, computational biology, discrete optimization, and the measurement problems in between.">
+
+<meta property="og:title" content="Prithwish Ghosh">
+<meta property="og:description" content="Machine learning, computational biology, discrete optimization, and the measurement problems in between.">
+<meta property="og:type" content="website">
+
+<!--
+  ══════════════════════════════════════════════════════════════════════
+  EDITING THIS PAGE
+  Content lives in the `data` object in the <script> at the bottom.
+  Add a project, change a date, reorder something — edit the object, not
+  the markup. Hero, publications and contact are plain HTML on purpose,
+  so the page still says who you are if the script ever fails.
+
+  STILL TO FILL IN — search "TODO":
+    1. AjamiMorph DOI + PDF URL
+    2. Repo URLs (add  repo:"https://github.com/..."  to any project)
+    3. Commit Resume.pdf next to this file and the CV link works
+
+  DEPLOY
+    Name this index.html at the repo root.
+    Settings → Pages → deploy from branch → main → / (root)
+  ══════════════════════════════════════════════════════════════════════
+-->
+
+<!-- Computer Modern — the Knuth faces LaTeX sets by default. OFL licensed.
+     Want no external dependency? npm i computer-modern, commit the folder,
+     repoint these two hrefs. -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/computer-modern@0.1.3/cmu-serif.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/computer-modern@0.1.3/cmu-typewriter-text.css">
+
+<style>
+:root{
+  --paper:#f6f1e4;
+  --card:#fcf9f1;
+  --ink:#2a211a;
+  --muted:#6e6156;
+  --faint:#857868;
+  --rule:#ded3be;
+  --rule-soft:#e9e1d0;
+  --link:#8c4526;
+  --flag:#5a6b33;
+  --ca:#4a3b2e;
+
+  --serif:"CMU Serif","Latin Modern Roman",Georgia,"Times New Roman",serif;
+  --mono:"CMU Typewriter Text",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+
+  --shadow:0 1px 2px rgba(42,33,26,.05), 0 10px 28px -16px rgba(42,33,26,.20);
+  --shadow-up:0 2px 4px rgba(42,33,26,.06), 0 18px 40px -18px rgba(42,33,26,.26);
+
+  --nav-h:58px;
+  color-scheme:light;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 20px)}
+
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--serif);
+  font-weight:500;
+  font-size:18px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+
+a{color:var(--link);text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:3px}
+
+.shell{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* ── navigation ───────────────────────────────────────────────────── */
+
+.nav{
+  position:fixed;inset:0 0 auto 0;height:var(--nav-h);z-index:100;
+  background:color-mix(in srgb,var(--paper) 88%,transparent);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--rule);
+}
+.nav-in{
+  max-width:1080px;margin:0 auto;padding:0 24px;height:100%;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.nav-name{font-weight:700;font-size:17px;color:var(--ink);white-space:nowrap}
+.nav-links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav-links::-webkit-scrollbar{display:none}
+.nav-links a{
+  font-family:var(--mono);font-size:13.5px;color:var(--muted);
+  padding:5px 10px;border-radius:4px;white-space:nowrap;
+  transition:background .2s ease,color .2s ease;
+}
+.nav-links a:hover{color:var(--ink);background:color-mix(in srgb,var(--rule) 55%,transparent)}
+.nav-links a.on{color:var(--link);background:color-mix(in srgb,var(--link) 9%,transparent)}
+
+/* ── hero ─────────────────────────────────────────────────────────── */
+
+.hero{padding-top:calc(var(--nav-h) + 52px);padding-bottom:20px}
+
+.figure{margin:0 0 40px}
+#ca{
+  display:block;width:100%;height:112px;
+  border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+}
+.figcaption{font-size:14.5px;line-height:1.55;color:var(--muted);padding-top:9px}
+
+.hero h1{
+  font-weight:700;font-size:clamp(36px,6vw,52px);line-height:1.08;
+  margin:0 0 10px;
+}
+.role{
+  font-family:var(--mono);font-size:16px;color:var(--link);
+  margin:0 0 22px;min-height:1.6em;
+}
+.role .caret{opacity:.55}
+.lede{max-width:660px;margin:0 0 30px;color:var(--muted)}
+.lede strong{color:var(--ink);font-weight:500}
+
+.cta{display:flex;flex-wrap:wrap;gap:12px;padding-bottom:16px}
+.btn{
+  font-family:var(--mono);font-size:14.5px;
+  padding:9px 20px;border-radius:4px;border:1px solid var(--link);
+  transition:background .2s ease,color .2s ease,transform .2s ease;
+}
+.btn.solid{background:var(--link);color:var(--paper)}
+.btn.solid:hover{background:#733818;transform:translateY(-1px)}
+.btn.ghost{color:var(--link);background:transparent}
+.btn.ghost:hover{background:color-mix(in srgb,var(--link) 9%,transparent);transform:translateY(-1px)}
+
+/* ── section shell ────────────────────────────────────────────────── */
+
+.band{padding:40px 0}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--rule);
+  border-radius:5px;
+  box-shadow:var(--shadow);
+  padding:34px 36px;
+  position:relative;
+  overflow:hidden;
+}
+/* warm spotlight following the pointer */
+.card::before{
+  content:"";position:absolute;pointer-events:none;
+  top:var(--py,-300px);left:var(--px,-300px);
+  width:460px;height:460px;transform:translate(-50%,-50%);
+  background:radial-gradient(circle,color-mix(in srgb,var(--link) 9%,transparent) 0%,transparent 70%);
+  opacity:0;transition:opacity .3s ease;
+}
+@media (hover:hover){.card:hover::before{opacity:1}}
+.card > *{position:relative}
+
+.head{display:flex;align-items:baseline;gap:14px;margin:0 0 22px;padding-bottom:12px;border-bottom:1px solid var(--rule-soft)}
+.head .num{font-family:var(--mono);font-size:14px;color:var(--faint)}
+.head h2{font-weight:700;font-size:26px;line-height:1.2;margin:0}
+
+/* ── generic grids ────────────────────────────────────────────────── */
+
+.grid{display:grid;gap:18px}
+.grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+.tile{
+  border:1px solid var(--rule-soft);border-radius:5px;
+  padding:20px 20px 22px;background:color-mix(in srgb,var(--paper) 40%,var(--card));
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+@media (hover:hover){
+  .tile:hover{transform:translateY(-3px);box-shadow:var(--shadow-up);border-color:var(--rule)}
+}
+.tile .ico{color:var(--link);display:block;margin-bottom:12px}
+.tile h3{font-weight:700;font-size:18.5px;margin:0 0 6px;line-height:1.3}
+.tile p{margin:0;font-size:16px;color:var(--muted);line-height:1.5}
+
+/* ── timeline ─────────────────────────────────────────────────────── */
+
+.tl{margin:0;padding:0 0 0 26px;list-style:none;border-left:1px solid var(--rule)}
+.tl li{position:relative;padding:0 0 26px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{
+  content:"";position:absolute;left:-31px;top:9px;
+  width:9px;height:9px;border-radius:50%;
+  background:var(--card);border:1.5px solid var(--link);
+}
+.tl .row{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.tl h3{font-weight:700;font-size:19.5px;margin:0;line-height:1.3}
+.tl .when{font-family:var(--mono);font-size:13.5px;color:var(--faint);margin-left:auto;white-space:nowrap}
+.tl .sub{font-style:italic;font-size:16.5px;color:var(--muted);margin:1px 0 7px}
+.tl .sub em{font-style:normal;color:var(--ink)}
+.tl p.note{margin:0;font-size:17px;color:var(--muted)}
+
+/* ── publications ─────────────────────────────────────────────────── */
+
+.pub{margin:0 0 20px;font-size:17px;line-height:1.55}
+.pub:last-child{margin-bottom:0}
+.pub .authors{color:var(--muted)}
+.pub .me{color:var(--ink);font-weight:700}
+.pub .venue{font-style:italic}
+.pub .links{font-family:var(--mono);font-size:13.5px;color:var(--faint);display:block;margin-top:3px}
+.pub .links a{margin-right:16px}
+.pub .links a:hover{text-decoration:underline}
+
+/* ── projects ─────────────────────────────────────────────────────── */
+
+.proj{display:flex;flex-direction:column}
+.proj .top{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}
+.proj .yr{font-family:var(--mono);font-size:13px;color:var(--faint);margin-left:auto;white-space:nowrap}
+.proj h3{font-weight:700;font-size:19px;margin:0;line-height:1.28}
+.proj p{margin:0 0 12px;font-size:16.5px;color:var(--muted);line-height:1.52}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tag{
+  font-family:var(--mono);font-size:12px;letter-spacing:.02em;
+  color:var(--muted);border:1px solid var(--rule);border-radius:3px;
+  padding:1px 7px;background:var(--card);
+}
+.tag.live{color:var(--flag);border-color:color-mix(in srgb,var(--flag) 38%,transparent)}
+.proj .repo{font-family:var(--mono);font-size:13px;margin-bottom:12px;display:inline-block}
+.proj .repo:hover{text-decoration:underline}
+
+/* ── open problems ────────────────────────────────────────────────── */
+
+.q{margin:0;padding:0;list-style:none;counter-reset:q}
+.q li{
+  counter-increment:q;position:relative;
+  padding:14px 0 14px 46px;border-bottom:1px solid var(--rule-soft);
+  font-size:17.5px;
+}
+.q li:last-child{border-bottom:0;padding-bottom:0}
+.q li::before{
+  content:"Q" counter(q);position:absolute;left:0;top:16px;
+  font-family:var(--mono);font-size:13.5px;color:var(--link);
+}
+
+/* ── skills ───────────────────────────────────────────────────────── */
+
+.kv{margin:0}
+.kv .r{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;padding:11px 0;border-bottom:1px solid var(--rule-soft)}
+.kv .r:last-child{border-bottom:0}
+.kv dt{font-family:var(--mono);font-size:13.5px;color:var(--muted);padding-top:4px}
+.kv dd{margin:0;display:flex;flex-wrap:wrap;gap:6px}
+
+/* ── contact ──────────────────────────────────────────────────────── */
+
+.contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.contact-grid p{margin:0 0 16px;color:var(--muted)}
+.contact-grid strong{color:var(--ink);font-weight:700}
+.dl{margin:0;font-family:var(--mono);font-size:15px}
+.dl div{display:flex;gap:12px;padding:5px 0}
+.dl dt{color:var(--faint);width:78px;flex:none}
+.dl dd{margin:0}
+
+/* ── footer ───────────────────────────────────────────────────────── */
+
+.foot{border-top:1px solid var(--rule);margin-top:44px;padding:20px 0 60px;font-family:var(--mono);font-size:13px;color:var(--faint);line-height:1.75}
+
+/* ── reveal ───────────────────────────────────────────────────────── */
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+.rv.in{opacity:1;transform:none}
+
+/* ── narrow ───────────────────────────────────────────────────────── */
+
+@media (max-width:900px){
+  .grid.g3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:680px){
+  body{font-size:17px}
+  .shell,.nav-in{padding:0 18px}
+  .nav-name{display:none}
+  .nav-links{width:100%;justify-content:flex-start}
+  .hero{padding-top:calc(var(--nav-h) + 32px)}
+  #ca{height:80px}
+  .card{padding:24px 20px}
+  .head h2{font-size:22px}
+  .grid.g3,.grid.g2,.contact-grid{grid-template-columns:1fr}
+  .kv .r{grid-template-columns:1fr;gap:6px}
+  .tl .when{margin-left:0;width:100%}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+
+<body>
+
+<nav class="nav">
+  <div class="nav-in">
+    <span class="nav-name">Prithwish Ghosh</span>
+    <div class="nav-links" id="navlinks"></div>
+  </div>
+</nav>
+
+<div class="shell">
+
+  <header class="hero" id="home">
+    <figure class="figure">
+      <canvas id="ca" aria-label="Diagram: rule 110 elementary cellular automaton evolving downward from a random first row."></canvas>
+      <figcaption class="figcaption">Fig. 1 — Rule 110 on a random seed. Two neighbours and a lookup table, and it is already Turing-complete.</figcaption>
+    </figure>
+
+    <h1>Prithwish Ghosh</h1>
+    <p class="role" id="role"></p>
+    <p class="lede">Second-year computer engineering undergraduate in Kolkata, working across machine learning and the domains that stress-test it — longitudinal neuroimaging, genomics, discrete optimization, cellular automata. A lot of what I do turns out to be <strong>measurement</strong>: building the dataset or benchmark that checks whether a model learned the task or memorised its way around it. I build the system before I write about it.</p>
+
+    <div class="cta">
+      <a class="btn solid" href="#projects">See the work</a>
+      <a class="btn ghost" href="mailto:prithwishg95@gmail.com">Email me</a>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="band" id="about">
+      <div class="card rv">
+        <div class="head"><span class="num">§1</span><h2>Positions</h2></div>
+        <ul class="tl" id="positions"></ul>
+      </div>
+    </section>
+
+    <section class="band" id="publications">
+      <div class="card rv">
+        <div class="head"><span class="num">§2</span><h2>Publications</h2></div>
+
+        <p class="pub">
+          <span class="authors">Soumedhik Bharati, Shibam Mandal, <span class="me">Prithwish Ghosh</span>, Swarup Kr. Ghosh, Sayani Mondal.</span>
+          AjamiMorph: Zero-Annotation Morphological Discovery for Hausa Ajami via Multi-Method Consensus.
+          <span class="venue">AbjadNLP Workshop, EACL 2026.</span> Oral.
+          <!-- TODO: real DOI + PDF URLs -->
+          <span class="links"><a href="#">doi</a><a href="#">pdf</a></span>
+        </p>
+
+        <p class="pub">
+          <span class="authors"><span class="me">Prithwish Ghosh</span> et al.</span>
+          Recognition or Recall? Auditing what handcrafted-feature NER actually learns on Sanskrit epic text.
+          <span class="venue">In preparation.</span>
+          <span class="links">draft available on request</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="band" id="interests">
+      <div class="card rv">
+        <div class="head"><span class="num">§3</span><h2>What I work on</h2></div>
+        <div class="grid g3" id="interests-grid"></div>
+      </div>
+    </section>
+
+    <section class="band" id="projects">
+      <div class="card rv">
+        <div class="head"><span class="num">§4</span><h2>Selected work</h2></div>
+        <div class="grid g2" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <section class="band" id="problems">
+      <div class="card rv">
+        <div class="head"><span class="num">§5</span><h2>Open questions I keep circling</h2></div>
+        <ol class="q" id="problems-list"></ol>
+      </div>
+    </section>
+
+    <section class="band" id="skills">
+      <div class="card rv">
+        <div class="head"><span class="num">§6</span><h2>Toolchain</h2></div>
+        <dl class="kv" id="skills-list"></dl>
+      </div>
+    </section>
+
+    <section class="band" id="contact">
+      <div class="card rv">
+        <div class="head"><span class="num">§7</span><h2>Get in touch</h2></div>
+        <div class="contact-grid">
+          <div>
+            <p>I read everything. If you're working on calibration for biological sequence models, longitudinal neuroimaging, or evaluation that doesn't flatter the model, I'd like to hear about it.</p>
+            <dl class="dl">
+              <div><dt>email</dt><dd><a href="mailto:prithwishg95@gmail.com">prithwishg95@gmail.com</a></dd></div>
+              <div><dt>github</dt><dd><a href="https://github.com/cogni-prith">cogni-prith</a></dd></div>
+              <div><dt>linkedin</dt><dd><a href="https://www.linkedin.com/in/prithwish-ghosh-ml">prithwish-ghosh-ml</a></dd></div>
+              <div><dt>cv</dt><dd><a href="Resume.pdf">Resume.pdf</a></dd></div>
+              <div><dt>based in</dt><dd>Kolkata, India</dd></div>
+            </dl>
+          </div>
+          <div>
+            <p><strong>Education.</strong> B.Tech, Computer Engineering — Sister Nivedita University, Kolkata. Jul 2024 – Feb 2028.</p>
+            <p>Coursework: Machine Learning, Artificial Intelligence, Linear Algebra, Probability &amp; Statistics, Data Structures &amp; Algorithms, Operating Systems.</p>
+            <p><strong>Community.</strong> AI/ML technical teams at Google Developer Groups on Campus (SNU Kolkata) and Skepsis. Member, Zero Day Alliance.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div>Last updated July 2026. Set in Computer Modern.</div>
+    <div>Source: <a href="https://github.com/cogni-prith">github.com/cogni-prith</a></div>
+  </footer>
+
+</div>
+
+<script>
+/* ══════════════════════════════════════════════════════════════════
+   CONTENT — edit here, not in the markup above.
+   ══════════════════════════════════════════════════════════════════ */
+var data = {
+
+  nav: [
+    ["home","Home"],["about","Positions"],["publications","Papers"],
+    ["interests","Areas"],["projects","Work"],["problems","Questions"],
+    ["skills","Tools"],["contact","Contact"]
+  ],
+
+  roles: [
+    "machine learning + computational biology",
+    "evaluation and calibration",
+    "discrete optimization, simulation",
+    "second-year undergraduate"
+  ],
+
+  positions: [
+    { org:"Carnegie Mellon University", when:"2026 —",
+      sub:"Research intern, <em>Prof. Min Xu</em>'s lab · co-advised by Dr. Xiangrui Zeng (Harvard Medical School)",
+      note:"Longitudinal brain MRI segmentation and cortical atrophy quantification in Alzheimer's disease, on ADNI. Working on a coupling-aware objective that ties signed-distance boundary change to diagnosis-conditioned volume-change rates, and on a blinded synthetic-atrophy protocol for measuring where a quantification pipeline stops being able to see change." },
+    { org:"MIT CSAIL", when:"2026 —",
+      sub:"Research intern, <em>Prof. Manolis Kellis</em>' group — Mantis AI",
+      note:"Visual data science platform for biological data." },
+    { org:"IIT Kharagpur", when:"2026 —",
+      sub:"Research intern, <em>Prof. Pabitra Mitra</em>",
+      note:"Cellular automata and discrete-event modelling of steel supply chains under compound geopolitical disruption." },
+    { org:"Aethersaga AI", when:"2025 —",
+      sub:"Undergraduate researcher",
+      note:"Led implementation and experimentation on AjamiMorph. Additional projects under wraps." }
+  ],
+
+  interests: [
+    { t:"Evaluation &amp; interpretability",
+      d:"Benchmarks and audits that ask whether a reported number reflects a capability or an artefact of how the split was made.",
+      i:'<circle cx="12" cy="12" r="7"/><path d="M12 5v14M5 12h14"/>' },
+    { t:"Computational biology",
+      d:"Variant effect prediction, genomic foundation models, and knowing when a scorer should decline to answer.",
+      i:'<path d="M5 3c0 6 14 12 14 18M19 3c0 6-14 12-14 18"/><path d="M7.5 7h9M6 12h12M7.5 17h9"/>' },
+    { t:"Medical imaging",
+      d:"Longitudinal segmentation and atrophy quantification, and the harder question of validating a pipeline with no ground truth.",
+      i:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 14c1.5-4 6.5-4 8 0"/><circle cx="12" cy="9" r="1.6"/>' },
+    { t:"Theoretical CS",
+      d:"String matching, metric embeddings, formal languages, and bounds that move when you restrict the input domain.",
+      i:'<path d="M4 6h7v12H4zM13 6h7v12h-7z"/><path d="M11 12h2"/>' },
+    { t:"Discrete optimization",
+      d:"MILP and LP as exact supervision for learned solvers, plus simulation of systems that only make sense event by event.",
+      i:'<path d="M4 20V9M10 20V4M16 20v-8M2 20h20"/>' },
+    { t:"Natural language processing",
+      d:"Low-resource morphology, named entity recognition, and measuring bias in language models across cultures.",
+      i:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>' }
+  ],
+
+  projects: [
+    { t:"Sovereign Bias Benchmark", yr:"2026", tags:["evaluation","llm","python"],
+      d:["Measures geopolitical and cultural bias in LLMs across 11 countries and 41 models. Seven metric groups — stance, framing, lexical, semantic, structural, safety, epistemic — each grounded in a separate classifier or probe rather than a single judge model.",
+         "Composite scores use Borda rank aggregation instead of a weighted mean, so one high-variance metric cannot quietly decide the leaderboard."] },
+
+    { t:"Recognition or Recall — Mahabharata NER", yr:"2025 – 26", tags:["datasets","nlp","audit"],
+      d:["A 9,915-span hand-verified gold entity set over the Mahabharata, with a frozen codebook, dataset card, principled splits and an inter-annotator agreement kit.",
+         "Building it surfaced the actual result: 7,055 of 7,060 test spans also appear in training. Under the random splits everyone uses, silver-labelled epic NER is measuring lexical memorisation, not recognition."] },
+
+    { t:"Steel supply chains as cellular automata", yr:"2026", tags:["simulation","discrete-event"],
+      d:["Three models, each replacing the last: a heterogeneous CA lattice, then an explicit directed mill–port network with Monte Carlo shock sampling, then a full discrete-event engine with a timed shipment calendar.",
+         "The final version reproduces the bullwhip effect across a three-echelon order chain, amplifying demand variance up to 24.5× under disruption, and shows public-sector mills absorbing the shortfall commercially (14.6% unmet) to hold protected defence and rail demand at 3.3%."] },
+
+    { t:"Optimal floorplacement as supervision", yr:"2026", tags:["milp","vlsi","datasets"],
+      d:["VLSI block placement solved exactly with MILP — non-overlap by big-M disjunction, boundary constraints, HPWL objective — then used as ground-truth labels for a learned placer. Only provably optimal solutions are kept.",
+         "Batch generator emits padded, masked CSVs for variable-N instances, so a downstream model can tell an absent block from a real one sitting at the origin."] },
+
+    { t:"Rail traffic optimization", yr:"2025 – 26", tags:["reinforcement learning","gnn"],
+      d:["No public Indian Railways SCADA data exists, so the discrete-event simulator came first — junction constraints, operational bottlenecks, the lot.",
+         "Liquid graph neural networks over static GCNs to handle variable-length scheduling horizons and drifting junction state; multi-agent PPO with one agent per junction segment, benchmarked against rule-based heuristics on throughput and delay."] },
+
+    { t:"Hamming into edit distance, under grammar", yr:"2026", tags:["theory","embeddings"],
+      d:["The known isometric-embedding rate for arbitrary strings tops out at 15/32. If the input domain is restricted to a stochastic context-free language — RNA secondary structure being the obvious real one — does the bound move? Written up as a short research note."] },
+
+    { t:"Faithfulness-calibrated variant effect prediction", yr:"2026 —", tags:["current","genomics","calibration"],
+      d:["Genomic foundation models are scored on whether their variant predictions are right, almost never on whether they know when they are wrong.",
+         "Treating selective prediction and calibration for frozen scorers as the contribution rather than the caveat, with published eQTL sign-prediction claims as the concrete target to test."] },
+
+    { t:"EduSpark", yr:"2024 – 25", tags:["cnn","gcp","deployment"],
+      d:["Crop disease classification for rural education access — CNNs with stratified validation, controlled augmentation and class-wise metrics, 97.86% validation accuracy, deployed on GCP behind Flask and Nginx alongside multilingual resources and a chatbot. Presented at HackFest 2024."] }
+  ],
+
+  problems: [
+    "When a benchmark reports 99% on epic-text NER, is that recognition, or the fact that nearly every test entity already appeared in training?",
+    "Can a frozen genomic foundation model be made to say &ldquo;I don't know&rdquo; on exactly the variants where it is wrong, without retraining it?",
+    "Does restricting strings to a stochastic context-free language beat the 15/32 rate for isometrically embedding Hamming distance into edit distance?",
+    "How do you find the detection floor of an atrophy pipeline — the point where real change stops being distinguishable from noise — when there is no ground truth to check against?",
+    "Cellular automata are Turing-complete with almost nothing in them. How much of a real supply chain is genuinely captured by local rules, and where does that model have to break?"
+  ],
+
+  skills: [
+    ["languages", ["Python","C","C++","Java","Kotlin"]],
+    ["ml", ["PyTorch","TensorFlow","scikit-learn","XGBoost","Transformers","ONNX"]],
+    ["methods", ["GNNs","Reinforcement learning","MILP / LP","Conformal prediction","Calibration","SHAP / LIME","Ensembles"]],
+    ["environment", ["Linux","CUDA","Git","LaTeX","Google Cloud"]]
+  ]
+};
+
+/* ══════════════════════════════════════════════════════════════════
+   RENDER
+   ══════════════════════════════════════════════════════════════════ */
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+
+  $('navlinks').innerHTML = data.nav.map(function (n) {
+    return '<a href="#' + n[0] + '">' + n[1] + '</a>';
+  }).join('');
+
+  $('positions').innerHTML = data.positions.map(function (p) {
+    return '<li>' +
+      '<div class="row"><h3>' + p.org + '</h3><span class="when">' + p.when + '</span></div>' +
+      '<p class="sub">' + p.sub + '</p>' +
+      '<p class="note">' + p.note + '</p></li>';
+  }).join('');
+
+  $('interests-grid').innerHTML = data.interests.map(function (x) {
+    return '<div class="tile">' +
+      '<span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" ' +
+      'stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ' +
+      'aria-hidden="true">' + x.i + '</svg></span>' +
+      '<h3>' + x.t + '</h3><p>' + x.d + '</p></div>';
+  }).join('');
+
+  $('projects-grid').innerHTML = data.projects.map(function (p) {
+    var tags = p.tags.map(function (t) {
+      return '<span class="tag' + (t === 'current' ? ' live' : '') + '">' + t + '</span>';
+    }).join('');
+    var body = p.d.map(function (para) { return '<p>' + para + '</p>'; }).join('');
+    /* TODO: add  repo:"https://github.com/you/repo"  to any project above
+       and a source link appears here automatically. */
+    var repo = p.repo ? '<a class="repo" href="' + p.repo + '">source →</a>' : '';
+    return '<article class="tile proj">' +
+      '<div class="top"><h3>' + p.t + '</h3><span class="yr">' + p.yr + '</span></div>' +
+      body + repo + '<div class="tags">' + tags + '</div></article>';
+  }).join('');
+
+  $('problems-list').innerHTML = data.problems.map(function (q) {
+    return '<li>' + q + '</li>';
+  }).join('');
+
+  $('skills-list').innerHTML = data.skills.map(function (s) {
+    var tags = s[1].map(function (t) { return '<span class="tag">' + t + '</span>'; }).join('');
+    return '<div class="r"><dt>' + s[0] + '</dt><dd>' + tags + '</dd></div>';
+  }).join('');
+})();
+
+/* ══════════════════════════════════════════════════════════════════
+   BEHAVIOUR
+   ══════════════════════════════════════════════════════════════════ */
+(function () {
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* reveal on scroll */
+  var rv = Array.prototype.slice.call(document.querySelectorAll('.rv'));
+  if (still || !('IntersectionObserver' in window)) {
+    rv.forEach(function (el) { el.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.05 });
+    rv.forEach(function (el) { io.observe(el); });
+  }
+
+  /* scroll spy */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+  var targets = links.map(function (a) { return document.getElementById(a.hash.slice(1)); });
+  function spy() {
+    var y = window.scrollY + 110;
+    var idx = 0;
+    targets.forEach(function (t, i) { if (t && t.offsetTop <= y) idx = i; });
+    links.forEach(function (a, i) { a.classList.toggle('on', i === idx); });
+  }
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () { spy(); ticking = false; });
+  }, { passive: true });
+  spy();
+
+  /* warm spotlight on cards */
+  if (window.matchMedia('(hover:hover)').matches) {
+    Array.prototype.forEach.call(document.querySelectorAll('.card'), function (c) {
+      c.addEventListener('mousemove', function (e) {
+        var r = c.getBoundingClientRect();
+        c.style.setProperty('--px', (e.clientX - r.left) + 'px');
+        c.style.setProperty('--py', (e.clientY - r.top) + 'px');
+      });
+    });
+  }
+
+  /* role line */
+  var el = document.getElementById('role');
+  var roles = data.roles;
+  if (still) {
+    el.textContent = roles[0];
+  } else {
+    var i = 0, j = 0, del = false;
+    (function type() {
+      var s = roles[i];
+      j += del ? -1 : 1;
+      el.innerHTML = s.slice(0, j) + '<span class="caret">_</span>';
+      var wait = del ? 34 : 62;
+      if (!del && j === s.length) { wait = 2600; del = true; }
+      else if (del && j === 0) { del = false; i = (i + 1) % roles.length; wait = 420; }
+      setTimeout(type, wait);
+    })();
+  }
+})();
+
+/* ══════════════════════════════════════════════════════════════════
+   RULE 110
+   ══════════════════════════════════════════════════════════════════ */
+(function () {
+  var canvas = document.getElementById('ca');
+  if (!canvas || !canvas.getContext) return;
+
+  var ctx = canvas.getContext('2d');
+  var CELL = 4, RULE = 110;
+  var rows = [], cols = 0, gens = 0, drawn = 0, raf = null;
+  var colour = '#4a3b2e';
+
+  function step(prev) {
+    var n = prev.length, next = new Uint8Array(n);
+    for (var i = 0; i < n; i++) {
+      var idx = (prev[(i - 1 + n) % n] << 2) | (prev[i] << 1) | prev[(i + 1) % n];
+      next[i] = (RULE >> idx) & 1;
+    }
+    return next;
+  }
+
+  function paint(upTo) {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = colour;
+    ctx.globalAlpha = 0.82;
+    for (var y = 0; y < upTo; y++) {
+      for (var x = 0; x < cols; x++) {
+        if (rows[y][x]) ctx.fillRect(x * CELL, y * CELL, CELL - 0.6, CELL - 0.6);
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function build() {
+    var v = getComputedStyle(document.documentElement).getPropertyValue('--ca');
+    if (v && v.trim()) colour = v.trim();
+
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w || !h) return;
+
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    cols = Math.ceil(w / CELL);
+    gens = Math.ceil(h / CELL);
+
+    var seed = new Uint8Array(cols);
+    for (var i = 0; i < cols; i++) seed[i] = Math.random() < 0.42 ? 1 : 0;
+    rows = [seed];
+    for (var g = 1; g < gens; g++) rows.push(step(rows[g - 1]));
+
+    if (raf) cancelAnimationFrame(raf);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { paint(gens); return; }
+
+    drawn = 0;
+    (function tick() {
+      drawn += 1;
+      paint(drawn);
+      if (drawn < gens) raf = requestAnimationFrame(tick);
+    })();
+  }
+
+  build();
+  var t = null;
+  window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(build, 200); });
+})();
+</script>
+
+</body>
+</html>
