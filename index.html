@@ -314,7 +314,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offse
 
     <h1>Prithwish Ghosh</h1>
     <p class="role" id="role"></p>
-    <p class="lede">Second-year computer engineering undergraduate in Kolkata, working across machine learning and the domains that stress-test it — longitudinal neuroimaging, genomics, discrete optimization, cellular automata. A lot of what I do turns out to be <strong>measurement</strong>: building the dataset or benchmark that checks whether a model learned the task or memorised its way around it. I build the system before I write about it.</p>
+    <p class="lede">Third-year computer engineering undergraduate in Kolkata, working across machine learning and the domains that stress-test it — longitudinal neuroimaging, genomics, discrete optimization, cellular automata. A lot of what I do turns out to be <strong>measurement</strong>: building the dataset or benchmark that checks whether a model learned the task or memorised its way around it. I build the system before I write about it.</p>
 
     <div class="cta">
       <a class="btn solid" href="#projects">See the work</a>
@@ -341,13 +341,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offse
           <span class="venue">AbjadNLP Workshop, EACL 2026.</span> Oral.
           <!-- TODO: real DOI + PDF URLs -->
           <span class="links"><a href="#">doi</a><a href="#">pdf</a></span>
-        </p>
-
-        <p class="pub">
-          <span class="authors"><span class="me">Prithwish Ghosh</span> et al.</span>
-          Recognition or Recall? Auditing what handcrafted-feature NER actually learns on Sanskrit epic text.
-          <span class="venue">In preparation.</span>
-          <span class="links">draft available on request</span>
         </p>
       </div>
     </section>
@@ -406,7 +399,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offse
   </main>
 
   <footer class="foot">
-    <div>Last updated July 2026. Set in Computer Modern.</div>
+    <div>Last updated September 2026. Set in Computer Modern.</div>
     <div>Source: <a href="https://github.com/cogni-prith">github.com/cogni-prith</a></div>
   </footer>
 
@@ -428,7 +421,7 @@ var data = {
     "machine learning + computational biology",
     "evaluation and calibration",
     "discrete optimization, simulation",
-    "second-year undergraduate"
+    "third-year undergraduate"
   ],
 
   positions: [
@@ -468,234 +461,230 @@ var data = {
   ],
 
   projects: [
-    { t:"Sovereign Bias Benchmark", yr:"2026", tags:["evaluation","llm","python"],
-      d:["Measures geopolitical and cultural bias in LLMs across 11 countries and 41 models. Seven metric groups — stance, framing, lexical, semantic, structural, safety, epistemic — each grounded in a separate classifier or probe rather than a single judge model.",
-         "Composite scores use Borda rank aggregation instead of a weighted mean, so one high-variance metric cannot quietly decide the leaderboard."] },
+    { t:"Gene-level calibration sufficiency map", yr:"2026 —",
+      d:"Across disease-associated genes, how many have enough classified ClinVar variants to support gene-specific calibration of a variant effect predictor, and which ACMG evidence tier each gene's own data can actually carry. A sufficiency map rather than a set of per-gene thresholds.",
+      tags:["ClinVar","ACMG PP3/BP4","calibration","active"] },
 
-    { t:"Recognition or Recall — Mahabharata NER", yr:"2025 – 26", tags:["datasets","nlp","audit"],
-      d:["A 9,915-span hand-verified gold entity set over the Mahabharata, with a frozen codebook, dataset card, principled splits and an inter-annotator agreement kit.",
-         "Building it surfaced the actual result: 7,055 of 7,060 test spans also appear in training. Under the random splits everyone uses, silver-labelled epic NER is measuring lexical memorisation, not recognition."] },
+    { t:"Sovereign Bias Benchmark", yr:"2026",
+      d:"Single-file Python framework measuring geopolitical and cultural bias across 41 models and 11 countries. Seven-group scoring, with topological narrative persistence, hyperbolic stance-embedding curvature, KSG mutual information and Borda rank aggregation.",
+      tags:["evaluation","LLMs","Python"] },
 
-    { t:"Steel supply chains as cellular automata", yr:"2026", tags:["simulation","discrete-event"],
-      d:["Three models, each replacing the last: a heterogeneous CA lattice, then an explicit directed mill–port network with Monte Carlo shock sampling, then a full discrete-event engine with a timed shipment calendar.",
-         "The final version reproduces the bullwhip effect across a three-echelon order chain, amplifying demand variance up to 24.5× under disruption, and shows public-sector mills absorbing the shortfall commercially (14.6% unmet) to hold protected defence and rail demand at 3.3%."] },
+    { t:"Longitudinal atrophy quantification, ADNI", yr:"2026 —",
+      d:"Segmentation and cortical atrophy measurement across repeated scans, plus a blinded synthetic-atrophy protocol that plants known change and asks at what effect size the pipeline stops seeing it.",
+      tags:["FreeSurfer","registration","validation","active"] },
 
-    { t:"Optimal floorplacement as supervision", yr:"2026", tags:["milp","vlsi","datasets"],
-      d:["VLSI block placement solved exactly with MILP — non-overlap by big-M disjunction, boundary constraints, HPWL objective — then used as ground-truth labels for a learned placer. Only provably optimal solutions are kept.",
-         "Batch generator emits padded, masked CSVs for variable-N instances, so a downstream model can tell an absent block from a real one sitting at the origin."] },
+    { t:"Rail traffic optimization", yr:"2025 — 2026",
+      d:"Liquid graph neural networks and multi-agent PPO trained against a discrete-event railway simulator written from scratch.",
+      repo:"https://github.com/InnovationStation-IR/RailwayNetwork",
+      tags:["RL","GNN","simulation"] },
 
-    { t:"Rail traffic optimization", yr:"2025 – 26", tags:["reinforcement learning","gnn"],
-      d:["No public Indian Railways SCADA data exists, so the discrete-event simulator came first — junction constraints, operational bottlenecks, the lot.",
-         "Liquid graph neural networks over static GCNs to handle variable-length scheduling horizons and drifting junction state; multi-agent PPO with one agent per junction segment, benchmarked against rule-based heuristics on throughput and delay."] },
+    { t:"Steel supply chains under disruption", yr:"2026 —",
+      d:"Three successive models of the same system: a cellpylib lattice, then an explicit network Monte Carlo, then a discrete-event engine that reproduces the bullwhip effect. Each version broke a different assumption of the last.",
+      tags:["cellular automata","discrete-event","IIT KGP"] },
 
-    { t:"Hamming into edit distance, under grammar", yr:"2026", tags:["theory","embeddings"],
-      d:["The known isometric-embedding rate for arbitrary strings tops out at 15/32. If the input domain is restricted to a stochastic context-free language — RNA secondary structure being the obvious real one — does the bound move? Written up as a short research note."] },
+    { t:"SatQuery AI", yr:"2026 —",
+      d:"Agentic vision-language assistant for remote-sensing analysis over single images, optical-SAR pairs and bi-temporal pairs. ISRO problem statement for the Smart India Hackathon; I own model training and the ML code.",
+      tags:["vision-language","remote sensing","active"] },
 
-    { t:"Faithfulness-calibrated variant effect prediction", yr:"2026 —", tags:["current","genomics","calibration"],
-      d:["Genomic foundation models are scored on whether their variant predictions are right, almost never on whether they know when they are wrong.",
-         "Treating selective prediction and calibration for frozen scorers as the contribution rather than the caveat, with published eQTL sign-prediction claims as the concrete target to test."] },
+    { t:"Cell tracking in a developing embryo", yr:"2026 —",
+      d:"Detecting and tracking zebrafish cells through 3D microscopy over time and reconstructing lineages, divisions included. Kaggle, Biohub.",
+      tags:["3D+time","tracking","active"] },
 
-    { t:"EduSpark", yr:"2024 – 25", tags:["cnn","gcp","deployment"],
-      d:["Crop disease classification for rural education access — CNNs with stratified validation, controlled augmentation and class-wise metrics, 97.86% validation accuracy, deployed on GCP behind Flask and Nginx alongside multilingual resources and a chatbot. Presented at HackFest 2024."] }
+    { t:"VLSI floorplacement MILP generator", yr:"2026",
+      d:"Python and PuLP generator producing floorplacement instances together with their exact solutions.",
+      tags:["MILP","PuLP","datasets"] }
   ],
 
   problems: [
-    "When a benchmark reports 99% on epic-text NER, is that recognition, or the fact that nearly every test entity already appeared in training?",
-    "Can a frozen genomic foundation model be made to say &ldquo;I don't know&rdquo; on exactly the variants where it is wrong, without retraining it?",
-    "Does restricting strings to a stochastic context-free language beat the 15/32 rate for isometrically embedding Hamming distance into edit distance?",
-    "How do you find the detection floor of an atrophy pipeline — the point where real change stops being distinguishable from noise — when there is no ground truth to check against?",
-    "Cellular automata are Turing-complete with almost nothing in them. How much of a real supply chain is genuinely captured by local rules, and where does that model have to break?"
+    "Does the 15/32 rate bound on isometric embeddings of the Hamming metric into the edit metric survive once the domain is restricted from the full cube to an SCFG-generated language — RNA secondary structure in particular?",
+    "Which disease genes carry enough classified variants to justify their own calibration, and what should a predictor output for the ones that do not?",
+    "How do you validate an atrophy quantification pipeline with no ground truth, and can you state the effect size below which it is guessing?",
+    "When a benchmark number goes up, was it the model or the split? Most feature-engineered systems have never been asked.",
+    "What does a cross-cultural bias measurement mean when the cultures being compared do not share the categories the benchmark is written in?"
   ],
 
   skills: [
-    ["languages", ["Python","C","C++","Java","Kotlin"]],
-    ["ml", ["PyTorch","TensorFlow","scikit-learn","XGBoost","Transformers","ONNX"]],
-    ["methods", ["GNNs","Reinforcement learning","MILP / LP","Conformal prediction","Calibration","SHAP / LIME","Ensembles"]],
-    ["environment", ["Linux","CUDA","Git","LaTeX","Google Cloud"]]
+    ["languages", ["Python","C","JavaScript","Bash","LaTeX"]],
+    ["ml", ["PyTorch","NumPy","SciPy","OpenCV"]],
+    ["imaging", ["FreeSurfer","ADNI / IDA","registration pipelines"]],
+    ["optimization", ["MILP / LP","PuLP","cellpylib","discrete-event simulation"]],
+    ["infra", ["Linux","Git","remote GPU servers over SSH","Google Cloud"]]
   ]
 };
 
 /* ══════════════════════════════════════════════════════════════════
    RENDER
    ══════════════════════════════════════════════════════════════════ */
-(function () {
-  var $ = function (id) { return document.getElementById(id); };
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var esc = function(s){ return String(s).replace(/&(?![a-z]+;|#)/g,"&amp;").replace(/</g,"&lt;"); };
 
-  $('navlinks').innerHTML = data.nav.map(function (n) {
-    return '<a href="#' + n[0] + '">' + n[1] + '</a>';
-  }).join('');
+  /* nav */
+  $("navlinks").innerHTML = data.nav.map(function(n){
+    return '<a href="#' + n[0] + '" data-sec="' + n[0] + '">' + n[1] + '</a>';
+  }).join("");
 
-  $('positions').innerHTML = data.positions.map(function (p) {
+  /* positions */
+  $("positions").innerHTML = data.positions.map(function(p){
     return '<li>' +
       '<div class="row"><h3>' + p.org + '</h3><span class="when">' + p.when + '</span></div>' +
-      '<p class="sub">' + p.sub + '</p>' +
-      '<p class="note">' + p.note + '</p></li>';
-  }).join('');
+      '<div class="sub">' + p.sub + '</div>' +
+      '<p class="note">' + p.note + '</p>' +
+    '</li>';
+  }).join("");
 
-  $('interests-grid').innerHTML = data.interests.map(function (x) {
+  /* interests */
+  $("interests-grid").innerHTML = data.interests.map(function(x){
     return '<div class="tile">' +
-      '<span class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" ' +
-      'stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ' +
-      'aria-hidden="true">' + x.i + '</svg></span>' +
-      '<h3>' + x.t + '</h3><p>' + x.d + '</p></div>';
-  }).join('');
+      '<svg class="ico" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" ' +
+      'stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + x.i + '</svg>' +
+      '<h3>' + x.t + '</h3><p>' + x.d + '</p>' +
+    '</div>';
+  }).join("");
 
-  $('projects-grid').innerHTML = data.projects.map(function (p) {
-    var tags = p.tags.map(function (t) {
-      return '<span class="tag' + (t === 'current' ? ' live' : '') + '">' + t + '</span>';
-    }).join('');
-    var body = p.d.map(function (para) { return '<p>' + para + '</p>'; }).join('');
-    /* TODO: add  repo:"https://github.com/you/repo"  to any project above
-       and a source link appears here automatically. */
-    var repo = p.repo ? '<a class="repo" href="' + p.repo + '">source →</a>' : '';
-    return '<article class="tile proj">' +
+  /* projects */
+  $("projects-grid").innerHTML = data.projects.map(function(p){
+    var repo = p.repo
+      ? '<a class="repo" href="' + p.repo + '" rel="noopener">github ↗</a>'
+      : '';
+    var tags = (p.tags || []).map(function(t){
+      var live = /^(active|in progress|ongoing)$/i.test(t) ? " live" : "";
+      return '<span class="tag' + live + '">' + esc(t) + '</span>';
+    }).join("");
+    return '<div class="tile proj">' +
       '<div class="top"><h3>' + p.t + '</h3><span class="yr">' + p.yr + '</span></div>' +
-      body + repo + '<div class="tags">' + tags + '</div></article>';
-  }).join('');
+      '<p>' + p.d + '</p>' + repo +
+      '<div class="tags">' + tags + '</div>' +
+    '</div>';
+  }).join("");
 
-  $('problems-list').innerHTML = data.problems.map(function (q) {
+  /* open questions */
+  $("problems-list").innerHTML = data.problems.map(function(q){
     return '<li>' + q + '</li>';
-  }).join('');
+  }).join("");
 
-  $('skills-list').innerHTML = data.skills.map(function (s) {
-    var tags = s[1].map(function (t) { return '<span class="tag">' + t + '</span>'; }).join('');
-    return '<div class="r"><dt>' + s[0] + '</dt><dd>' + tags + '</dd></div>';
-  }).join('');
+  /* skills */
+  $("skills-list").innerHTML = data.skills.map(function(row){
+    var tags = row[1].map(function(t){ return '<span class="tag">' + esc(t) + '</span>'; }).join("");
+    return '<div class="r"><dt>' + row[0] + '</dt><dd>' + tags + '</dd></div>';
+  }).join("");
 })();
 
 /* ══════════════════════════════════════════════════════════════════
    BEHAVIOUR
    ══════════════════════════════════════════════════════════════════ */
-(function () {
-  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+(function(){
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* reveal on scroll */
-  var rv = Array.prototype.slice.call(document.querySelectorAll('.rv'));
-  if (still || !('IntersectionObserver' in window)) {
-    rv.forEach(function (el) { el.classList.add('in'); });
+  /* ── typewriter roles ── */
+  var roleEl = document.getElementById("role");
+  if (reduced) {
+    roleEl.textContent = data.roles[0];
   } else {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    var ri = 0, ci = 0, deleting = false;
+    (function tick(){
+      var full = data.roles[ri];
+      ci += deleting ? -1 : 1;
+      roleEl.innerHTML = full.slice(0, ci) + '<span class="caret">_</span>';
+      var wait = deleting ? 34 : 58;
+      if (!deleting && ci === full.length) { deleting = true; wait = 1900; }
+      else if (deleting && ci === 0) { deleting = false; ri = (ri + 1) % data.roles.length; wait = 320; }
+      setTimeout(tick, wait);
+    })();
+  }
+
+  /* ── reveal on scroll ── */
+  var rvs = document.querySelectorAll(".rv");
+  if (!("IntersectionObserver" in window) || reduced) {
+    rvs.forEach(function(el){ el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
       });
-    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.05 });
-    rv.forEach(function (el) { io.observe(el); });
+    }, { rootMargin: "0px 0px -12% 0px", threshold: 0.06 });
+    rvs.forEach(function(el){ io.observe(el); });
   }
 
-  /* scroll spy */
-  var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
-  var targets = links.map(function (a) { return document.getElementById(a.hash.slice(1)); });
-  function spy() {
-    var y = window.scrollY + 110;
-    var idx = 0;
-    targets.forEach(function (t, i) { if (t && t.offsetTop <= y) idx = i; });
-    links.forEach(function (a, i) { a.classList.toggle('on', i === idx); });
-  }
-  var ticking = false;
-  window.addEventListener('scroll', function () {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(function () { spy(); ticking = false; });
-  }, { passive: true });
-  spy();
-
-  /* warm spotlight on cards */
-  if (window.matchMedia('(hover:hover)').matches) {
-    Array.prototype.forEach.call(document.querySelectorAll('.card'), function (c) {
-      c.addEventListener('mousemove', function (e) {
-        var r = c.getBoundingClientRect();
-        c.style.setProperty('--px', (e.clientX - r.left) + 'px');
-        c.style.setProperty('--py', (e.clientY - r.top) + 'px');
+  /* ── pointer spotlight on cards ── */
+  if (window.matchMedia("(hover:hover)").matches) {
+    document.querySelectorAll(".card").forEach(function(card){
+      card.addEventListener("pointermove", function(e){
+        var r = card.getBoundingClientRect();
+        card.style.setProperty("--px", (e.clientX - r.left) + "px");
+        card.style.setProperty("--py", (e.clientY - r.top) + "px");
       });
     });
   }
 
-  /* role line */
-  var el = document.getElementById('role');
-  var roles = data.roles;
-  if (still) {
-    el.textContent = roles[0];
-  } else {
-    var i = 0, j = 0, del = false;
-    (function type() {
-      var s = roles[i];
-      j += del ? -1 : 1;
-      el.innerHTML = s.slice(0, j) + '<span class="caret">_</span>';
-      var wait = del ? 34 : 62;
-      if (!del && j === s.length) { wait = 2600; del = true; }
-      else if (del && j === 0) { del = false; i = (i + 1) % roles.length; wait = 420; }
-      setTimeout(type, wait);
-    })();
-  }
+  /* ── scrollspy ── */
+  var links = Array.prototype.slice.call(document.querySelectorAll(".nav-links a"));
+  var secs  = links.map(function(a){ return document.getElementById(a.dataset.sec); }).filter(Boolean);
+  var spy = function(){
+    var y = window.scrollY + 130, cur = secs[0];
+    secs.forEach(function(s){ if (s.offsetTop <= y) cur = s; });
+    links.forEach(function(a){ a.classList.toggle("on", a.dataset.sec === cur.id); });
+  };
+  window.addEventListener("scroll", spy, { passive:true });
+  spy();
 })();
 
 /* ══════════════════════════════════════════════════════════════════
-   RULE 110
+   FIG. 1 — Rule 110, random seed, evolving downward.
    ══════════════════════════════════════════════════════════════════ */
-(function () {
-  var canvas = document.getElementById('ca');
-  if (!canvas || !canvas.getContext) return;
+(function(){
+  var cv = document.getElementById("ca");
+  if (!cv || !cv.getContext) return;
+  var ctx = cv.getContext("2d");
+  var CELL = 4;                    // css px per cell
+  var RULE = 110;
+  var ink;
 
-  var ctx = canvas.getContext('2d');
-  var CELL = 4, RULE = 110;
-  var rows = [], cols = 0, gens = 0, drawn = 0, raf = null;
-  var colour = '#4a3b2e';
+  function bit(n, i){ return (n >> i) & 1; }
 
-  function step(prev) {
-    var n = prev.length, next = new Uint8Array(n);
-    for (var i = 0; i < n; i++) {
-      var idx = (prev[(i - 1 + n) % n] << 2) | (prev[i] << 1) | prev[(i + 1) % n];
-      next[i] = (RULE >> idx) & 1;
-    }
-    return next;
-  }
+  function draw(){
+    var dpr  = window.devicePixelRatio || 1;
+    var wCss = cv.clientWidth;
+    var hCss = cv.clientHeight;
+    if (!wCss || !hCss) return;
 
-  function paint(upTo) {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = colour;
-    ctx.globalAlpha = 0.82;
-    for (var y = 0; y < upTo; y++) {
+    cv.width  = Math.round(wCss * dpr);
+    cv.height = Math.round(hCss * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    ink = getComputedStyle(document.documentElement).getPropertyValue("--ca").trim() || "#4a3b2e";
+
+    var cols = Math.ceil(wCss / CELL);
+    var rows = Math.ceil(hCss / CELL);
+
+    ctx.clearRect(0, 0, wCss, hCss);
+    ctx.fillStyle = ink;
+
+    var row = new Uint8Array(cols);
+    for (var i = 0; i < cols; i++) row[i] = Math.random() < 0.5 ? 1 : 0;
+
+    for (var y = 0; y < rows; y++) {
+      ctx.globalAlpha = 0.30 + 0.55 * (y / rows);   // fades in downward
       for (var x = 0; x < cols; x++) {
-        if (rows[y][x]) ctx.fillRect(x * CELL, y * CELL, CELL - 0.6, CELL - 0.6);
+        if (row[x]) ctx.fillRect(x * CELL, y * CELL, CELL - 1, CELL - 1);
       }
+      var next = new Uint8Array(cols);
+      for (var c = 0; c < cols; c++) {
+        var l = row[(c - 1 + cols) % cols], m = row[c], r = row[(c + 1) % cols];
+        next[c] = bit(RULE, (l << 2) | (m << 1) | r);
+      }
+      row = next;
     }
     ctx.globalAlpha = 1;
   }
 
-  function build() {
-    var v = getComputedStyle(document.documentElement).getPropertyValue('--ca');
-    if (v && v.trim()) colour = v.trim();
+  draw();
 
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var w = canvas.clientWidth, h = canvas.clientHeight;
-    if (!w || !h) return;
-
-    canvas.width = Math.round(w * dpr);
-    canvas.height = Math.round(h * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    cols = Math.ceil(w / CELL);
-    gens = Math.ceil(h / CELL);
-
-    var seed = new Uint8Array(cols);
-    for (var i = 0; i < cols; i++) seed[i] = Math.random() < 0.42 ? 1 : 0;
-    rows = [seed];
-    for (var g = 1; g < gens; g++) rows.push(step(rows[g - 1]));
-
-    if (raf) cancelAnimationFrame(raf);
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { paint(gens); return; }
-
-    drawn = 0;
-    (function tick() {
-      drawn += 1;
-      paint(drawn);
-      if (drawn < gens) raf = requestAnimationFrame(tick);
-    })();
-  }
-
-  build();
-  var t = null;
-  window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(build, 200); });
+  var t;
+  window.addEventListener("resize", function(){
+    clearTimeout(t);
+    t = setTimeout(draw, 180);
+  });
 })();
 </script>
 
