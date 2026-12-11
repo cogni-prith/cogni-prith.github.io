@@ -6,6 +6,7 @@ import CalibrationField from '~/components/hero/CalibrationField.astro';
 import UpSet from '~/components/figures/UpSet.astro';
 import HackRateChart from '~/components/figures/HackRateChart.astro';
 import StatusLine from '~/components/research/StatusLine.astro';
+import TrafficLab from '~/components/lab/TrafficLab.astro';
 import LabPreview from '~/components/lab/LabPreview.astro';
 import { site } from '~/data/site';
 import { href } from '~/lib/url';
@@ -71,7 +72,7 @@ const person = {
   <section class="selected section wrap" aria-labelledby="selected-title">
     <div class="grid section-head">
       <h2 id="selected-title">Selected research</h2>
-      <p class="section-note">Ordered by the evidence behind each piece: published work first, work in progress last.</p>
+      <p class="section-note">Ordered by the evidence behind each piece: published and completed work first.</p>
     </div>
 
     <article class="feature grid">
@@ -112,18 +113,20 @@ const person = {
       </div>
     </article>
 
-    <div class="smaller grid">
+    <ul class="smaller">
       {
         smaller.map((r) => (
-          <article class="small">
-            <StatusLine status={r.data.status} kind={r.data.kind} />
+          <li class="small grid">
+            <div class="small-side">
+              <StatusLine status={r.data.status} />
+              <p class="meta">{r.data.kind}</p>
+            </div>
             <h3><a href={href(`/research/${r.id}/`)}>{r.data.title}</a></h3>
             <p class="small-q">{r.data.question}</p>
-            <p>{r.data.summary}</p>
-          </article>
+          </li>
         ))
       }
-    </div>
+    </ul>
     <p class="more"><a href={href('/research/')}>All research, and shorter projects</a></p>
   </section>
 
@@ -132,11 +135,14 @@ const person = {
       <div class="lab-intro">
         <h2 id="lab-title">The Lab</h2>
         <p>
-          Two small experiments you can run in the browser. They show mechanisms my research leans on, with synthetic input and nothing hidden.
+          Small experiments you can run in the browser. They show mechanisms my research leans on, with synthetic input and nothing hidden. Here is one: vehicles on a ring, each moving forward when there is room.
         </p>
-        <p class="more"><a href={href('/lab/')}>Open the Lab</a></p>
       </div>
-      <LabPreview />
+    </div>
+    <TrafficLab />
+    <div class="wrap grid">
+      <LabPreview traffic={false} />
+      <p class="lab-more"><a href={href('/lab/')}>Open the Lab</a></p>
     </div>
   </section>
 
@@ -244,18 +250,18 @@ const person = {
   .feature-text .meta { margin-top: var(--s-4); }
   .feature-text .links { margin-top: var(--s-4); }
 
-  .smaller { margin-top: clamp(4rem, 9vw, 8rem); row-gap: var(--s-7); }
-  .small { grid-column: span 6; border-top: 1px solid var(--line); padding-top: var(--s-5); }
-  .small h3 { margin-top: var(--s-3); font-size: var(--step-2); }
-  .small-q { margin-top: var(--s-3); font-style: italic; color: var(--ink-2); }
-  .small p + p { margin-top: var(--s-3); }
+  .smaller { margin-top: clamp(4rem, 9vw, 8rem); padding: 0; list-style: none; border-bottom: 1px solid var(--line); }
+  .small { max-width: none; border-top: 1px solid var(--line); padding-block: var(--s-6); align-items: baseline; row-gap: var(--s-3); }
+  .small-side { grid-column: 1 / span 3; }
+  .small h3 { grid-column: 4 / span 5; font-size: var(--step-2); }
+  .small-q { grid-column: 9 / span 4; font-style: italic; color: var(--ink-2); }
   .more { margin-top: var(--s-7); font-family: var(--sans); font-size: var(--step-0); }
 
   .lab-band { background: var(--bg); color: var(--ink); padding-block: clamp(4rem, 9vw, 8rem); }
   .lab-band .grid { row-gap: var(--s-7); align-items: start; }
-  .lab-intro { grid-column: 1 / span 4; }
+  .lab-intro { grid-column: 1 / span 7; margin-bottom: var(--s-7); }
   .lab-intro p { margin-top: var(--s-4); color: var(--ink-2); }
-  .lab-intro .more { margin-top: var(--s-5); }
+  .lab-more { grid-column: 1 / -1; font-family: var(--sans); font-size: var(--step-0); }
 
   .questions { padding-top: clamp(4rem, 9vw, 8rem); }
   .q-list { padding: 0; list-style: none; }
@@ -280,7 +286,7 @@ const person = {
     .feature-figure, .feature-text, .feature--flip .feature-text, .feature--flip .feature-figure { grid-column: 1 / -1; grid-row: auto; }
     .feature-text { grid-row: 1; }
     .feature-figure, .feature--flip .feature-figure { grid-row: 2; }
-    .small { grid-column: 1 / -1; }
+    .small-side, .small h3, .small-q { grid-column: 1 / -1; }
     .lab-intro { grid-column: 1 / -1; }
     .q-text, .q-body { grid-column: 1 / -1; }
     .contact h2, .contact-body { grid-column: 1 / -1; }

@@ -1,0 +1,36 @@
+---
+/** The ODE-RNN toy from src/lib/memory.ts, drawn at build time. The Lab page redraws the marked lines. */
+import { CHART, DEFAULT_MEMORY, END, TIMES, mx, my, points, run } from '~/lib/memory';
+const { kept, lost } = run(DEFAULT_MEMORY.rate, DEFAULT_MEMORY.middle);
+---
+
+<div class="memory">
+  <ul class="key">
+    <li><svg viewBox="0 0 28 8" aria-hidden="true"><path class="kept" d="M0 4H28" /></svg>Updates carried forward</li>
+    <li><svg viewBox="0 0 28 8" aria-hidden="true"><path class="lost" d="M0 4H28" /></svg>Solved from the first state</li>
+  </ul>
+  <svg class="plot" viewBox={`0 0 ${CHART.w} ${CHART.h}`} role="img" aria-label="Hidden state over time. Readings arrive at times 1, 3 and 7. When updates are carried forward, the second reading raises everything after it. When they are not, the state falls back to the decay of the first reading.">
+    {[0, 1, 2, 3].map((v) => (
+      <>
+        <line class="rule" x1={CHART.left} x2={CHART.w - CHART.right} y1={my(v)} y2={my(v)} />
+        <text x={CHART.left - 10} y={my(v) + 5} text-anchor="end">{v}</text>
+      </>
+    ))}
+    {[0, ...TIMES, END].map((t) => <text x={mx(t)} y={CHART.h - 8} text-anchor="middle">{t}</text>)}
+    {TIMES.map((t) => <line class="tick" x1={mx(t)} x2={mx(t)} y1={CHART.top} y2={my(0)} />)}
+    <polyline class="kept" data-kept points={points(kept)} />
+    <polyline class="lost" data-lost points={points(lost)} />
+  </svg>
+</div>
+
+<style>
+  .key { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); padding: 0; margin-bottom: var(--s-4); list-style: none; font-family: var(--sans); font-size: var(--step--1); }
+  .key li { display: flex; align-items: center; gap: var(--s-2); margin: 0; }
+  .key svg { width: 28px; height: 8px; }
+  .plot { width: 100%; height: auto; }
+  .kept { fill: none; stroke: var(--data); stroke-width: 2.5; stroke-linejoin: round; }
+  .lost { fill: none; stroke: var(--error); stroke-width: 2; stroke-dasharray: 6 5; stroke-linejoin: round; }
+  .rule { stroke: var(--line); }
+  .tick { stroke: var(--ink-3); stroke-dasharray: 2 5; }
+  text { font-family: var(--mono); font-size: 14px; fill: var(--ink-2); }
+</style>

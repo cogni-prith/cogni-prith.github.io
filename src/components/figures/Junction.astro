@@ -1,0 +1,29 @@
+---
+/** Railway case study: a junction, drawn schematically. */
+---
+
+<svg viewBox="0 0 720 270" role="img" aria-label="Two tracks, each with a waiting train and a signal, join at a junction and share one exit track. One signal shows proceed and the other shows stop.">
+  <path class="track" d="M20 60H250C340 60 350 135 440 135H700M20 210H250C340 210 350 135 440 135" />
+  <rect class="train a" x="90" y="46" width="110" height="28" rx="3" />
+  <rect class="train b" x="60" y="196" width="110" height="28" rx="3" />
+  <path class="post" d="M262 60V28M262 210V178" />
+  <circle class="go" cx="262" cy="22" r="8" />
+  <circle class="stop" cx="262" cy="172" r="8" />
+  <circle class="node" cx="440" cy="135" r="9" />
+  <text x="90" y="36">Train A, proceeds</text>
+  <text x="60" y="250">Train B, waits</text>
+  <text x="440" y="172" text-anchor="middle">Junction</text>
+  <text x="700" y="120" text-anchor="end">Shared exit track</text>
+</svg>
+
+<style>
+  svg { width: 100%; height: auto; }
+  .track { fill: none; stroke: var(--ink-3); stroke-width: 3; }
+  .train.a { fill: var(--data); }
+  .train.b { fill: var(--bg); stroke: var(--data); stroke-width: 2; }
+  .post { stroke: var(--ink); stroke-width: 2; }
+  .go { fill: var(--data); }
+  .stop { fill: var(--error); }
+  .node { fill: var(--bg); stroke: var(--ink); stroke-width: 2.5; }
+  text { font-family: var(--sans); font-size: 16px; fill: var(--ink-2); }
+</style>

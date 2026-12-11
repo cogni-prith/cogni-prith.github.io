@@ -1,0 +1,46 @@
+---
+title: The hidden state an ODE-RNN lost
+summary: A recurrent layer in DiffEqFlux.jl accepted each new observation and then threw its effect away. I traced the failure and wrote the merged fix.
+question: If an observation in the middle of a sequence changes, does the change reach the final state?
+status: completed
+kind: Merged open-source contribution
+period: November 2026
+context: SciML, DiffEqFlux.jl
+contribution: Found the cause, wrote the fix and its regression tests.
+links:
+  - { label: "Pull request #1093", url: "https://github.com/SciML/DiffEqFlux.jl/pull/1093" }
+themes: [Scientific machine learning]
+order: 3
+featured: true
+---
+import Figure from '~/components/Figure.astro';
+import MemoryChart from '~/components/figures/MemoryChart.astro';
+import A from '~/components/A.astro';
+
+## A failure between observations
+
+An ODE-RNN is built for measurements that arrive at uneven times. It has two kinds of update: a recurrent cell takes in each measurement, and an ODE carries the hidden state forward to the next one.
+
+The layer in DiffEqFlux.jl solved one ODE, from the first hidden state, across every time point. It then overwrote the cell's hidden state with that solution at each step. With a plain RNN or GRU cell, each output depended only on the first input and the current one.
+
+<Figure n={1} kind="illustration">
+  <MemoryChart />
+  <Fragment slot="caption">A one-number version of the bug. Readings arrive at times 1, 3 and 7. In the dashed version the second reading leaves a spike and no memory.</Fragment>
+</Figure>
+
+You can change the middle reading yourself in the <A href="/lab/memory/">Lab</A>.
+
+## The fix
+
+Following Rubanova et al. (2019), the cell is applied to the first input. For every later step, the state it produced is evolved by the ODE over that interval before the cell sees the next input. The patch also stops the first input from passing through the cell twice, and raises an error when a solve ends before its interval does.
+
+## Tests that fail on the old code
+
+- **Change the middle inputs.** The final output must change. On the old code this fails for RNN and GRU cells. It passes for LSTM cells, whose separate memory cell was not overwritten.
+- **Switch the dynamics off.** With the ODE set to zero, the layer must match an ordinary recurrent layer at every step. On the old code this fails for all three cells.
+
+I also compared gradients from two automatic-differentiation systems on an irregularly sampled GRU example. They agreed to a relative error of about 10⁻¹¹.
+
+## What it does not show
+
+The tests establish that information gets through. They do not measure prediction accuracy on any task. The fix also changes the layer's output for the same parameters, so models trained on the old version will behave differently.

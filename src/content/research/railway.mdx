@@ -1,0 +1,45 @@
+---
+title: Learning to dispatch a railway
+summary: A discrete-event railway simulator and a controller that learns to set its signals, using a graph network to read the state of the tracks.
+question: Can a signal policy use the state of neighbouring track to make better use of a network?
+status: exploratory
+kind: Team simulation project
+period: 2025–2026
+context: InnovationStation-IR
+collaborators:
+  - { name: Rupam Neogi }
+contribution: The initial simulator and reinforcement-learning setup in the team repository.
+links:
+  - { label: Team repository, url: "https://github.com/InnovationStation-IR/RailwayNetwork/tree/ai" }
+  - { label: Training code, url: "https://github.com/InnovationStation-IR/RailwayNetwork/blob/ai/SIH_RAILWAYS/training/train_rl.py" }
+  - { label: My first commit, url: "https://github.com/InnovationStation-IR/RailwayNetwork/commit/f617a490c82f3ee15c1608435390c37167c2bf8a" }
+themes: [Reinforcement learning]
+order: 6
+featured: true
+---
+import Figure from '~/components/Figure.astro';
+import Junction from '~/components/figures/Junction.astro';
+import A from '~/components/A.astro';
+
+## Why one signal is not a local decision
+
+Holding a train at a signal changes what the next junction can do. A rule that looks sensible at one junction can starve the track beyond it. The delay shows up somewhere else, later.
+
+<Figure n={1} kind="illustration">
+  <Junction />
+  <Fragment slot="caption">Two trains approach one exit track. Whichever goes first decides how long the other waits, and what reaches the next junction.</Fragment>
+</Figure>
+
+## The simulator
+
+Indian Railways signalling data is not public, so the project starts with a simulator built from station and track geodata. It models four-aspect colour-light signals, absolute block sections and interlocking, and it detects signals passed at danger.
+
+## The controller
+
+The railway is a graph: stations are nodes and track sections are edges. A liquid graph neural network, integrated with a fourth-order Runge-Kutta scheme, spreads each station's state to its neighbours. An actor-critic trained with PPO then makes a separate decision for every edge.
+
+The <A href="/lab/traffic/">Lab</A> has a much simpler traffic model that you can run. It shares the idea that flow depends on gaps, and none of the code.
+
+## What it can establish
+
+The results depend on the topology, traffic and operating rules written into the simulator. It can show how a policy behaves under those assumptions. It cannot say how the policy would perform on a real line. That needs operational data and a separate evaluation.

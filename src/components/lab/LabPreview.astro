@@ -1,11 +1,17 @@
 ---
-/** Static previews of the two Lab experiments, drawn at build time from the same code the Lab runs. */
+/** Static previews of the Lab experiments, drawn at build time from the same code the Lab runs. */
 import { consensusPath, HERO_CONFIG } from '~/lib/field';
 import { simulate, DEFAULTS, TIERS } from '~/lib/bullwhip';
+import { DEFAULT_VEHICLES, VIEW, history, paths } from '~/lib/traffic';
+import { DEFAULT_MEMORY, CHART, points, run as run2 } from '~/lib/memory';
+import { mulberry32 } from '~/lib/rng';
 import { href } from '~/lib/url';
 
-interface Props { wide?: boolean }
-const { wide = false } = Astro.props;
+/** On the home page the traffic experiment is already on show. */
+interface Props { traffic?: boolean }
+const { traffic = true } = Astro.props;
+const ring = paths(history(DEFAULT_VEHICLES, mulberry32(184)));
+const mem = run2(DEFAULT_MEMORY.rate, DEFAULT_MEMORY.middle);
 
 const star = consensusPath(44, 440, { ...HERO_CONFIG, noise: 0.55, shared: 0 }, 3);
 const run = simulate(DEFAULTS);
@@ -18,7 +24,20 @@ const pts = (xs: number[], top: number) =>
 const factory = run.ratios[run.ratios.length - 1];
 ---
 
-<ul class:list={['lab-preview', { wide }]}>
+<ul class="lab-preview">
+  {traffic && (
+    <li>
+      <a href={href('/lab/traffic/')} class="card">
+        <svg viewBox={`0 0 ${VIEW.w} ${VIEW.h}`} aria-hidden="true">
+          <path class="dim" d={ring.back} />
+          <path class="blue" d={ring.front + ring.rims} />
+          <path d={ring.one} stroke-width="5" />
+        </svg>
+        <span class="t">Traffic on a ring</span>
+        <span class="d">One rule for every vehicle, and jams that travel backwards. See it wrapped around a cylinder or cut open flat.</span>
+      </a>
+    </li>
+  )}
   <li>
     <a href={href('/lab/agreement/')} class="card">
       <svg viewBox="-40 -40 520 520" aria-hidden="true"><path d={star} stroke-width="6.8" stroke-linecap="round" /></svg>
@@ -38,30 +57,40 @@ const factory = run.ratios[run.ratios.length - 1];
       <span class="d">Steady customers, a jumpy factory. With the default settings, the factory's orders vary {Math.round(factory)} times as much as customer demand.</span>
     </a>
   </li>
+  <li>
+    <a href={href('/lab/memory/')} class="card">
+      <svg viewBox={`-20 -20 ${CHART.w + 40} ${CHART.h + 40}`} aria-hidden="true">
+        <polyline class="orders" points={points(mem.kept)} />
+        <polyline class="lost" points={points(mem.lost)} />
+      </svg>
+      <span class="t">Memory</span>
+      <span class="d">Change one reading in the middle of a sequence. One version of the model notices and the other forgets.</span>
+    </a>
+  </li>
 </ul>
 
 <style>
   .lab-preview {
-    grid-column: 6 / span 7;
+    grid-column: 1 / -1;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--gutter);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: var(--s-6) var(--gutter);
     padding: 0;
     list-style: none;
   }
-  .lab-preview.wide { grid-column: 1 / -1; gap: var(--gutter) calc(var(--gutter) * 2); }
   li { max-width: none; }
   .card { display: grid; gap: var(--s-2); align-content: start; text-decoration: none; color: var(--ink); }
   svg { width: 100%; height: auto; aspect-ratio: 1; background: var(--bg-raised); margin-bottom: var(--s-3); transition: background-color var(--t-ui) linear; }
   .card:hover svg { background: #1b252d; }
   path { fill: none; stroke: var(--ink); }
   polyline { fill: none; stroke-width: 2; stroke-linejoin: round; }
+  .dim { stroke: var(--data-3); }
+  .blue { stroke: var(--data); stroke-width: 1.5; }
+  .lost { stroke: var(--error); stroke-dasharray: 8 7; }
   .axis { stroke: var(--line); }
   .orders { stroke: var(--data); }
   .demand { stroke: var(--ink); stroke-width: 2.5; }
   .t { font-family: var(--serif); font-size: var(--step-2); line-height: 1.2; }
   .card:hover .t { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.14em; }
   .d { font-family: var(--sans); font-size: var(--step--1); line-height: 1.45; color: var(--ink-2); }
-  @media (max-width: 56rem) { .lab-preview { grid-column: 1 / -1; } }
-  @media (max-width: 34rem) { .lab-preview { grid-template-columns: 1fr; } }
 </style>

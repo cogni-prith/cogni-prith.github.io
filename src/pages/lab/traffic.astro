@@ -1,0 +1,34 @@
+---
+import Base from '~/layouts/Base.astro';
+import TrafficLab from '~/components/lab/TrafficLab.astro';
+import A from '~/components/A.astro';
+import { href } from '~/lib/url';
+---
+
+<Base
+  title="Traffic on a ring"
+  env="chamber"
+  description="An experiment you can run: vehicles on a ring follow one rule, and jams form that travel against the traffic."
+>
+  <header class="lab-head wrap grid">
+    <p class="crumb"><a href={href('/lab/')}>The Lab</a></p>
+    <h1>Traffic on a ring</h1>
+    <p class="lede">
+      Every vehicle moves one cell forward if that cell is empty, and all of them decide at the same instant. Nothing else is in the model. Add vehicles and see where the jams come from.
+    </p>
+  </header>
+  <section aria-label="Experiment"><TrafficLab /></section>
+  <section class="lab-notes wrap grid" aria-labelledby="notes-title">
+    <h2 id="notes-title">What it shows</h2>
+    <div class="prose">
+      <ul>
+        <li>Below 24 vehicles there are more gaps than vehicles. Once the traffic settles, everyone moves on every tick.</li>
+        <li>Above 24, each move needs a gap to arrive first. The number that can move equals the number of empty cells, so adding a vehicle slows the whole road.</li>
+        <li>Switch to the flat view and follow the empty cells. Vehicles drift right and the gaps drift left, so a jam moves backwards although no vehicle does.</li>
+      </ul>
+      <p>
+        This is cellular automaton rule 184, a standard toy model of traffic. It is not the simulator from my <A href="/research/railway/">railway work</A>, which has signals, junctions and block sections.
+      </p>
+    </div>
+  </section>
+</Base>

@@ -30,6 +30,16 @@
   research: gene-calibration
   order: 3
 
+- id: memory
+  question: Can a model learn which past observations to keep when it cannot know when the next one will arrive?
+  body: >-
+    Fixing an ODE-RNN showed me a model that took in every observation and kept almost none
+    of them. That was a bug. A model with limited memory has to choose, and irregular timing
+    makes the choice harder.
+  standing: A question from fixing the bug. Not started.
+  research: diffeqflux
+  order: 4
+
 - id: strings
   question: Which guarantees about distances between strings survive when the strings come from a structured language rather than from all strings?
   body: >-
@@ -37,7 +47,7 @@
     string of a given length. Real inputs, from DNA to program text, are far more
     constrained.
   standing: Early theoretical work.
-  order: 4
+  order: 5
 
 - id: grammar
   question: Does a grammar that marks its own structure, as Pāṇini's does, make compositional reasoning easier to learn?
@@ -46,4 +56,4 @@
     language for stating relations. I suspect structure marked this explicitly is easier to
     learn from, for models and for people. It would need a careful test.
   standing: A long-held hunch. Untested.
-  order: 5
+  order: 6

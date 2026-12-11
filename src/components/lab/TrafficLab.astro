@@ -1,0 +1,79 @@
+---
+import Figure from '~/components/Figure.astro';
+import { CELLS, DEFAULT_VEHICLES, VIEW, history, moved, paths } from '~/lib/traffic';
+import { mulberry32 } from '~/lib/rng';
+import '~/styles/lab.css';
+
+const rows = history(DEFAULT_VEHICLES, mulberry32(184));
+const d = paths(rows);
+---
+
+<div class="instrument wrap grid" data-traffic-lab data-view="wrapped">
+  <div class="stage">
+    <Figure kind="live">
+      <svg class="ring" viewBox={`0 0 ${VIEW.w} ${VIEW.h}`} role="img" aria-label="Paths of vehicles around a ring over time, with one vehicle highlighted.">
+        <g class="wrapped">
+          <path class="back" data-p="back" d={d.back} />
+          <path class="rim" data-p="rims" d={d.rims} />
+          <path class="front" data-p="front" d={d.front} />
+          <path class="one" data-p="one" d={d.one} />
+        </g>
+        <g class="flat">
+          <path class="cells" data-p="cells" d={d.cells} />
+          <path class="one-cells" data-p="oneCells" d={d.oneCells} />
+        </g>
+      </svg>
+      <Fragment slot="caption">
+        <span class="cap-wrapped">The ring is the road and the length of the cylinder is time, newest at the lower left. Each line is one vehicle; the bright line follows one of them.</span>
+        <span class="cap-flat">The same run, cut open. Position runs across and time runs down. Bright cells follow the same vehicle.</span>
+        <span class="summary" data-summary>{moved(rows)} of {DEFAULT_VEHICLES} vehicles moved on the last tick.</span>
+      </Fragment>
+    </Figure>
+  </div>
+
+  <form class="controls" aria-label="Traffic settings" data-js hidden>
+    <fieldset>
+      <legend>View</legend>
+      <div class="choice">
+        <label><input type="radio" name="view" value="wrapped" checked /><span>Wrapped</span></label>
+        <label><input type="radio" name="view" value="flat" /><span>Flat</span></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>The road</legend>
+      <div class="control">
+        <div class="row"><label for="vehicles">Vehicles</label><output for="vehicles" data-out>{DEFAULT_VEHICLES} in {CELLS} cells</output></div>
+        <input id="vehicles" name="vehicles" type="range" min="4" max="44" step="1" value={DEFAULT_VEHICLES} />
+        <p class="hint">Past {CELLS / 2}, gaps become scarcer than vehicles, and the jams travel backwards.</p>
+      </div>
+      <div class="control turn">
+        <div class="row"><label for="turn">Turn the cylinder</label></div>
+        <input id="turn" name="turn" type="range" min="0" max="360" step="1" value="0" />
+      </div>
+    </fieldset>
+    <div class="actions">
+      <button class="button" type="button" data-play>Play</button>
+      <button class="button" type="button" data-step>Step</button>
+      <button class="button" type="button" data-reset>Reset</button>
+    </div>
+  </form>
+</div>
+
+<script>
+  import { initTrafficLab } from '~/scripts/traffic-lab';
+  document.querySelectorAll<HTMLElement>('[data-traffic-lab]').forEach(initTrafficLab);
+</script>
+
+<style>
+  .ring { width: 100%; height: auto; }
+  path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+  .back { stroke: var(--data-3); stroke-width: 1; }
+  .front { stroke: var(--data); stroke-width: 1.6; }
+  .rim { stroke: var(--data-2); stroke-width: 1.6; }
+  .one { stroke: var(--ink); stroke-width: 4; }
+  .cells { fill: var(--data-2); }
+  .one-cells { fill: var(--ink); }
+  .summary { display: block; margin-top: var(--s-2); color: var(--ink); }
+  [data-view='wrapped'] .flat, [data-view='wrapped'] .cap-flat,
+  [data-view='flat'] .wrapped, [data-view='flat'] .cap-wrapped, [data-view='flat'] .turn { display: none; }
+</style>

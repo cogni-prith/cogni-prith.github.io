@@ -42,20 +42,6 @@
   links: []
   order: 3
 
-- id: rail
-  title: Rail traffic control with liquid graph networks and PPO
-  year: "2025–2026"
-  kind: Team project, InnovationStation-IR
-  role: Machine learning, with Rupam Neogi.
-  summary: >-
-    A discrete-event railway simulator built from station and track geodata, with
-    four-aspect colour-light signalling, absolute block sections, interlocking and
-    detection of signals passed at danger. A PPO controller uses a liquid graph neural
-    network, integrated with RK4, to reason over the network's structure.
-  links:
-    - { label: Code, url: "https://github.com/InnovationStation-IR/RailwayNetwork/tree/ai" }
-  order: 4
-
 - id: granite
   title: A weak model as translator, an exact solver as reasoner
   year: "2026"
@@ -68,19 +54,6 @@
   links:
     - { label: Code and results, url: "https://github.com/cogni-prith/granite-shift-notes-solver" }
   order: 5
-
-- id: diffeqflux
-  title: A fix to ODE-RNN in DiffEqFlux.jl
-  year: "2026"
-  kind: Open-source contribution, SciML (Julia)
-  summary: >-
-    The ODE-RNN layer solved one ODE from the first hidden state across every time point,
-    so each output depended only on the first input and the current one. The fix evolves
-    each hidden state over the interval before the next input, following Rubanova et al.
-    (2019), with regression tests. Merged on 30 November 2026.
-  links:
-    - { label: "Pull request #1093", url: "https://github.com/SciML/DiffEqFlux.jl/pull/1093" }
-  order: 6
 
 - id: eduspark
   title: EduSpark
