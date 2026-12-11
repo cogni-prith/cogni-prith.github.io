@@ -28,6 +28,16 @@
   kind: research
   order: 2
 
+- id: cmu-xu-lab
+  institution: Carnegie Mellon University
+  unit: Xu Lab
+  role: Research intern
+  start: "2026"
+  mode: remote
+  summary: PET and MRI alignment, and quality control, for longitudinal neuroimaging.
+  kind: research
+  order: 3
+
 - id: iit-kgp
   institution: Indian Institute of Technology Kharagpur
   role: Research intern
@@ -39,7 +49,16 @@
     discrete-event engine.
   research: supply-chain
   kind: research
-  order: 3
+  order: 4
+
+- id: edinburgh
+  institution: University of Edinburgh
+  role: Undergraduate researcher
+  summary: >-
+    Physics-informed neural networks, guided by a language model, for computational drug
+    repurposing.
+  kind: research
+  order: 5
 
 - id: aethersaga
   institution: Aethersaga AI
@@ -52,7 +71,7 @@
     AbjadNLP workshop at EACL 2026.
   research: ajamimorph
   kind: research
-  order: 4
+  order: 6
 
 - id: snu
   institution: Sister Nivedita University, Kolkata
@@ -62,11 +81,11 @@
     Third year. Expected to graduate in 2028. Coursework includes machine learning, linear
     algebra, probability and statistics, algorithms and operating systems.
   kind: education
-  order: 5
+  order: 7
 
 - id: communities
   institution: Google Developer Groups on Campus (SNU) and Skepsis
   role: Technical member
   summary: Student groups for machine learning and software.
   kind: community
-  order: 6
+  order: 8

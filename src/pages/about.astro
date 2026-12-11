@@ -51,7 +51,7 @@ const profile = {
         {
           research.map((p) => (
             <li class="item">
-              <p class="when meta">{period(p.data.start, p.data.end)}{p.data.mode && `, ${p.data.mode}`}</p>
+              {p.data.start && <p class="when meta">{period(p.data.start, p.data.end)}{p.data.mode && `, ${p.data.mode}`}</p>}
               <h3>{p.data.url ? <a href={p.data.url}>{p.data.institution}</a> : p.data.institution}</h3>
               <p class="role meta">
                 <strong>{p.data.role}</strong>
