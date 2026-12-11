@@ -1,0 +1,123 @@
+---
+import Base from '~/layouts/Base.astro';
+import Figure from '~/components/Figure.astro';
+import A from '~/components/A.astro';
+import { DEFAULTS, simulate, SHOCK_AT } from '~/lib/bullwhip';
+import { CHART, ROWS, chartHeight, chartRows, ratioLabel } from '~/lib/bullwhip-chart';
+import { href } from '~/lib/url';
+import '~/styles/lab.css';
+
+const result = simulate(DEFAULTS);
+const rows = chartRows(result);
+const H = chartHeight();
+const w = CHART.width - CHART.left - CHART.right;
+const shockX = CHART.left + (w * SHOCK_AT) / (DEFAULTS.periods - 1);
+---
+
+<Base
+  title="Bullwhip"
+  env="chamber"
+  description="An experiment you can run: how a small change in customer demand becomes large swings in orders further up a four-tier supply chain."
+>
+  <header class="lab-head wrap grid">
+    <p class="crumb"><a href={href('/lab/')}>The Lab</a></p>
+    <h1>Bullwhip</h1>
+    <p class="lede">
+      Customers buy about a hundred units a week. Four tiers each forecast the demand they see and order enough to cover the time until delivery. Watch how far the swings grow by the time orders reach the factory.
+    </p>
+  </header>
+
+  <section class="instrument wrap grid" data-bullwhip-lab aria-label="Experiment">
+    <div class="stage">
+      <Figure kind="live">
+        <svg class="chart" viewBox={`0 0 ${CHART.width} ${H}`} role="img" aria-labelledby="bw-title" aria-describedby="bw-summary">
+          <title id="bw-title">Weekly customer demand and the orders placed by each tier, on one shared scale</title>
+          <line class="shock" x1={shockX} x2={shockX} y1="0" y2={H - 4} data-shock />
+          {rows.map((r, i) => (
+            <g>
+              <line class="base" x1={CHART.left} x2={CHART.width - CHART.right} y1={r.y0 + CHART.row} y2={r.y0 + CHART.row} />
+              <text class="row-label" x="0" y={r.y0 + CHART.row - 4}>{ROWS[i]}</text>
+              <polyline class:list={['series', { demand: i === 0 }]} points={r.points} data-series={i} />
+              {i > 0 && (
+                <text class="ratio" x={CHART.width - CHART.right + 18} y={r.y0 + CHART.row - 4} data-ratio={i - 1}>
+                  {ratioLabel(result.ratios[i - 1])}
+                </text>
+              )}
+            </g>
+          ))}
+        </svg>
+        <Fragment slot="caption">
+          Every row uses the same vertical scale, so a flat line means steady orders. The number on the right is how much more each tier's orders vary than customer demand does. The vertical line marks week {SHOCK_AT}, where demand steps up.
+          <span id="bw-summary" class="summary" data-summary>
+            With these settings the factory's orders vary {ratioLabel(result.ratios[3])} as much as customer demand.
+          </span>
+        </Fragment>
+      </Figure>
+    </div>
+
+    <form class="controls" aria-label="Settings">
+      <fieldset>
+        <legend>The chain</legend>
+        <div class="control">
+          <div class="row"><label for="lead">Weeks until delivery</label><output for="lead" data-out="leadTime"></output></div>
+          <input id="lead" name="leadTime" type="range" min="1" max="6" step="1" value={DEFAULTS.leadTime} />
+        </div>
+        <div class="control">
+          <div class="row"><label for="alpha">How fast forecasts react</label><output for="alpha" data-out="alpha"></output></div>
+          <input id="alpha" name="alpha" type="range" min="0.05" max="0.6" step="0.01" value={DEFAULTS.alpha} />
+          <p class="hint">The weight each tier gives the newest week when it updates its forecast.</p>
+        </div>
+        <label class="toggle"><input type="checkbox" name="shareDemand" /> Every tier sees customer demand directly</label>
+      </fieldset>
+      <fieldset>
+        <legend>The customers</legend>
+        <div class="control">
+          <div class="row"><label for="sd">Week-to-week noise</label><output for="sd" data-out="demandSd"></output></div>
+          <input id="sd" name="demandSd" type="range" min="2" max="20" step="1" value={DEFAULTS.demandSd} />
+        </div>
+        <div class="control">
+          <div class="row"><label for="shock">Step in demand at week {SHOCK_AT}</label><output for="shock" data-out="shock"></output></div>
+          <input id="shock" name="shock" type="range" min="0" max="0.3" step="0.01" value={DEFAULTS.shock} />
+        </div>
+      </fieldset>
+      <div class="actions">
+        <button class="button" type="button" data-reseed>New customers</button>
+        <button class="button" type="button" data-reset>Reset</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="lab-notes wrap grid" aria-labelledby="notes-title">
+    <h2 id="notes-title">What it shows</h2>
+    <div class="prose">
+      <p>
+        Each tier sees only the orders of the tier below it. When demand rises a little, the retailer raises its forecast and orders extra to cover the weeks until delivery. The wholesaler sees that larger jump, reads it as a trend, and does the same. Small changes are amplified at every step.
+      </p>
+      <ul>
+        <li>Lengthen the delivery time or make forecasts react faster, and the factory's swings grow.</li>
+        <li>Let every tier see customer demand directly. The amplification falls a long way, though it does not vanish: information sharing is one of the standard remedies.</li>
+        <li>Orders cannot be negative. When a tier has over-ordered it simply orders nothing, which is why the upper rows touch zero.</li>
+      </ul>
+      <p>
+        This is a textbook model, in the spirit of the MIT beer game and the analysis by Chen and colleagues (2000). It is not the steel supply-chain model from my <A href="/research/supply-chain/">work at IIT Kharagpur</A>, and it does not reproduce that model's results.
+      </p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { initBullwhipLab } from '~/scripts/bullwhip-lab';
+  const el = document.querySelector<HTMLElement>('[data-bullwhip-lab]');
+  if (el) initBullwhipLab(el);
+</script>
+
+<style>
+  .chart { width: 100%; height: auto; overflow: visible; }
+  .base { stroke: var(--line); }
+  .shock { stroke: var(--ink-3); stroke-dasharray: 3 5; }
+  .row-label { font-family: var(--sans); font-size: 13px; fill: var(--ink-2); }
+  .series { fill: none; stroke: var(--data); stroke-width: 1.75; stroke-linejoin: round; }
+  .series.demand { stroke: var(--ink); stroke-width: 2.25; }
+  .ratio { font-family: var(--mono); font-size: 14px; fill: var(--ink); }
+  .summary { display: block; margin-top: var(--s-2); color: var(--ink); }
+</style>

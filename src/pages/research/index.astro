@@ -1,0 +1,107 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '~/layouts/Base.astro';
+import StatusLine from '~/components/research/StatusLine.astro';
+import { href } from '~/lib/url';
+
+const research = (await getCollection('research')).sort((a, b) => a.data.order - b.data.order);
+const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+const words = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
+const count = words[research.length] ?? String(research.length);
+---
+
+<Base
+  title="Research"
+  description="Research by Prithwish Ghosh: unsupervised morphology for Hausa Ajami, reward hacking in self-healing agent loops, gene-level calibration of variant effect predictors, and supply-chain simulation."
+>
+  <header class="page-head wrap grid">
+    <h1>Research</h1>
+    <p class="intro">
+      {count} pieces of work, in order of the evidence behind them: published work first, projects in progress last. Shorter projects follow.
+    </p>
+  </header>
+
+  <section class="wrap" aria-label="Research projects">
+    <ol class="entries">
+      {
+        research.map((r) => (
+          <li class="entry grid">
+            <div class="entry-side">
+              <StatusLine status={r.data.status} />
+              <p class="meta">{r.data.period}</p>
+              {r.data.context && <p class="meta">{r.data.context}</p>}
+            </div>
+            <div class="entry-main">
+              <h2><a href={href(`/research/${r.id}/`)}>{r.data.title}</a></h2>
+              <p class="q">{r.data.question}</p>
+              <p class="summary">{r.data.summary}</p>
+              <p class="meta kind">{r.data.kind}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section id="other-work" class="other wrap" aria-labelledby="other-title">
+    <div class="grid other-head">
+      <h2 id="other-title">Shorter projects</h2>
+      <p class="note">Hackathon builds, competitions and a contribution to open-source software. Team projects say which part was mine.</p>
+    </div>
+    <ul class="work">
+      {
+        work.map((w) => (
+          <li class="work-item grid">
+            <p class="year num">{w.data.year}</p>
+            <div class="work-main">
+              <h3>{w.data.title}</h3>
+              <p class="meta">{w.data.kind}</p>
+              <p class="work-summary">{w.data.summary}</p>
+              {w.data.role && <p class="meta role">{w.data.role}</p>}
+            </div>
+            <ul class="links work-links">
+              {w.data.links.length ? w.data.links.map((l) => <li><a href={l.url}>{l.label}</a></li>) : <li class="none">Code not public</li>}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .page-head { padding-block: clamp(2.5rem, 7vw, 6rem) clamp(2.5rem, 6vw, 5rem); row-gap: var(--s-5); align-items: end; }
+  .page-head h1 { grid-column: 1 / span 6; }
+  .intro { grid-column: 7 / span 5; font-size: var(--step-1); line-height: 1.45; color: var(--ink-2); }
+
+  .entries { padding: 0; list-style: none; }
+  .entry { max-width: none; row-gap: var(--s-4); padding-block: clamp(2rem, 4vw, 3.5rem); border-top: 1px solid var(--line); }
+  .entry-side { grid-column: 1 / span 3; display: grid; gap: var(--s-1); align-content: start; }
+  .entry-main { grid-column: 4 / span 8; }
+  .entry h2 { font-size: var(--step-3); }
+  .entry h2 a { color: var(--ink); text-decoration: none; }
+  .entry h2 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.12em; }
+  .q { margin-top: var(--s-4); font-size: var(--step-1); line-height: 1.4; font-style: italic; color: var(--ink-2); max-width: 32em; }
+  .summary { margin-top: var(--s-3); }
+  .kind { margin-top: var(--s-3); }
+
+  .other { padding-block: clamp(4rem, 9vw, 8rem); }
+  .other-head { row-gap: var(--s-3); align-items: baseline; margin-bottom: var(--s-6); }
+  .other-head h2 { grid-column: 1 / span 6; }
+  .note { grid-column: 7 / span 5; font-family: var(--sans); font-size: var(--step--1); color: var(--ink-2); }
+  .work { padding: 0; list-style: none; }
+  .work-item { max-width: none; row-gap: var(--s-3); padding-block: var(--s-6); border-top: 1px solid var(--line); }
+  .year { grid-column: 1 / span 2; font-size: var(--step--1); color: var(--ink-2); padding-top: 0.3em; }
+  .work-main { grid-column: 3 / span 7; }
+  .work-main h3 { font-size: var(--step-2); }
+  .work-main .meta { margin-top: var(--s-2); }
+  .work-summary { margin-top: var(--s-3); }
+  .role { color: var(--ink); }
+  .work-links { grid-column: 10 / span 3; flex-direction: column; gap: var(--s-2); padding-top: 0.35em; }
+  .none { color: var(--ink-2); }
+
+  @media (max-width: 56rem) {
+    .page-head h1, .intro, .entry-side, .entry-main, .other-head h2, .note, .year, .work-main, .work-links { grid-column: 1 / -1; }
+    .work-links { flex-direction: row; }
+  }
+</style>

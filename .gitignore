@@ -1,0 +1,16 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+
+# logs and local files
+npm-debug.log*
+.DS_Store
+.env
+.env.*
+
+# Private review material must never be committed: this repository is public.
+private-review/
+held-for-approval/

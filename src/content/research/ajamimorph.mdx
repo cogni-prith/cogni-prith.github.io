@@ -1,0 +1,65 @@
+---
+title: AjamiMorph
+summary: Finding the morphemes of Hausa written in Arabic script, with no annotated data, by keeping only what independent methods agree on.
+question: Can the morphemes of a language with no annotated data be found reliably, and how would we know?
+status: published
+kind: Peer-reviewed workshop paper, AbjadNLP at EACL 2026
+period: 2025 to 2026
+context: Aethersaga AI, Sister Nivedita University
+collaborators:
+  - { name: Soumedhik Bharati }
+  - { name: Shibam Mandal }
+  - { name: Swarup Kr Ghosh }
+  - { name: Sayani Mondal }
+contribution: Implementation and experiments.
+links:
+  - { label: ACL Anthology, url: "https://aclanthology.org/2026.abjadnlp-1.23/" }
+  - { label: Paper (PDF), url: "https://aclanthology.org/2026.abjadnlp-1.23.pdf" }
+  - { label: Code and morpheme inventory, url: "https://github.com/Soumedhik/AjamiMorph" }
+themes: [Language, Evaluation]
+order: 1
+featured: true
+figure: upset
+---
+import Figure from '~/components/Figure.astro';
+import UpSet from '~/components/figures/UpSet.astro';
+import { examples } from '~/data/figures/ajamimorph';
+import A from '~/components/A.astro';
+
+## Why it matters
+
+Hausa Ajami, Hausa written in Arabic script, has no annotated corpora or lexicons for morphology. Without them there is nothing to train an analyser on, and nothing to check one against. The question is not only how to find morphemes without labels, but how to know which of the findings to trust.
+
+## What we did
+
+AjamiMorph runs three unsupervised methods that look at the corpus in different ways. Byte pair encoding merges frequent character sequences. A boundary detector places a break where the pointwise mutual information between neighbouring characters drops. Distributional affix mining looks for strings that attach to many different stems. A segment is kept only if at least two of the three methods produce it. Requiring agreement gives up coverage for precision, and the paper chooses precision: a compact inventory that can be trusted.
+
+Agreement only means something if it is more than chance. We shuffled which segments each method produced, 10,000 times, keeping how many each produced. The observed three-way overlap, 136 segments, was far above what the shuffles produced (p &lt; 0.001).
+
+<Figure n={1} kind="data" source="Bharati et al. (2026), Tables 2 and 3" sourceUrl="https://aclanthology.org/2026.abjadnlp-1.23.pdf">
+  <UpSet />
+  <Fragment slot="caption">Each bar counts the candidate segments found by exactly the methods marked below it. The boundary detector proposes far more candidates than the other two, and most of what it finds alone is discarded. Dark bars are kept.</Fragment>
+</Figure>
+
+## What we found
+
+On a Hausa Bible corpus in Ajami script, 637,414 tokens long, the consensus kept 1,611 morphemes, 136 of them found by all three methods. The inventory covers 99.9% of the corpus. Two thirds are stems (66.0%), and the rest are suffixes (22.6%) and prefixes (11.4%). It recovers 77.8% of the affixes already documented for Hausa. Some of the morphemes it found, as transliterated in the paper:
+
+<table>
+  <thead><tr><th scope="col">Morpheme</th><th scope="col">Type</th><th scope="col">Function</th></tr></thead>
+  <tbody>
+    {examples.map((e) => <tr><td><i>{e.form}</i></td><td>{e.type}</td><td>{e.gloss}</td></tr>)}
+  </tbody>
+</table>
+
+## What did not work
+
+Two approaches that seemed natural failed, and the paper reports both. Treating Ajami like Arabic, with Semitic root-and-pattern assumptions, misleads: a shared script does not mean a shared morphology. Asking large language models to segment words zero-shot also failed. Only 0.7% to 2.7% of the segmentations from GPT-3.5 and Llama-2-7B were acceptable; the models invented Urdu and Persian features such as the ezafe and treated Ajami vowel letters as optional. In AjamiMorph, language models are used only as a secondary plausibility check.
+
+## Limits
+
+The corpus is a single text in a single register. There is no gold segmentation for Hausa Ajami, so the evaluation measures coverage and the recovery of documented affixes rather than accuracy against hand-segmented words. And agreement between methods can reflect a bias they share, which is one of the <A href="/#questions">questions I keep returning to</A>.
+
+## Where it stands
+
+Published in the proceedings of the 2nd AbjadNLP workshop at EACL 2026, Rabat, and presented as an online talk on 28 March 2026. Code and the morpheme inventory are public.

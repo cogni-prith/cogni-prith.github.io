@@ -1,0 +1,154 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '~/layouts/Base.astro';
+import StatusLine from '~/components/research/StatusLine.astro';
+import { site } from '~/data/site';
+import { href } from '~/lib/url';
+
+export async function getStaticPaths() {
+  const entries = (await getCollection('research')).sort((a, b) => a.data.order - b.data.order);
+  return entries.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, prev: entries[i - 1] ?? null, next: entries[i + 1] ?? null },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<'research'>;
+  prev: CollectionEntry<'research'> | null;
+  next: CollectionEntry<'research'> | null;
+}
+const { entry, prev, next } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: data.title,
+  abstract: data.summary,
+  author: { '@type': 'Person', name: site.name, url: new URL(href('/'), Astro.site).href },
+  url: new URL(Astro.url.pathname, Astro.site).href,
+  keywords: data.themes.join(', '),
+};
+---
+
+<Base title={data.title} description={data.summary} ogType="article" jsonLd={ld}>
+  <article class="case">
+    <header class="case-head wrap grid">
+      <div class="title-block">
+        <StatusLine status={data.status} kind={data.kind} />
+        <h1>{data.title}</h1>
+        <p class="question">{data.question}</p>
+      </div>
+      <dl class="facts case-facts">
+        <dt>When</dt>
+        <dd>{data.period}</dd>
+        {data.context && (<><dt>Where</dt><dd>{data.context}</dd></>)}
+        {data.collaborators.length > 0 && (
+          <>
+            <dt>With</dt>
+            <dd>
+              {data.collaborators.map((p, i) => (
+                <>
+                  {i > 0 && ', '}
+                  {p.url ? <a href={p.url}>{p.name}</a> : p.name}
+                  {p.note && <span class="note"> ({p.note})</span>}
+                </>
+              ))}
+            </dd>
+          </>
+        )}
+        <dt>My part</dt>
+        <dd>{data.contribution}</dd>
+        {data.links.length > 0 && (
+          <>
+            <dt>Links</dt>
+            <dd>
+              <ul class="case-links">
+                {data.links.map((l) => <li><a href={l.url}>{l.label}</a></li>)}
+              </ul>
+            </dd>
+          </>
+        )}
+      </dl>
+    </header>
+
+    <div class="case-body wrap">
+      <div class="prose grid case-grid">
+        <Content />
+      </div>
+    </div>
+
+    <nav class="case-nav wrap" aria-label="More research">
+      <div class="grid">
+        {prev && (
+          <a class="prev" href={href(`/research/${prev.id}/`)}>
+            <span class="meta">Previous</span>
+            <span class="t">{prev.data.title}</span>
+          </a>
+        )}
+        <a class="all" href={href('/research/')}>
+          <span class="meta">Index</span>
+          <span class="t">All research</span>
+        </a>
+        {next && (
+          <a class="next" href={href(`/research/${next.id}/`)}>
+            <span class="meta">Next</span>
+            <span class="t">{next.data.title}</span>
+          </a>
+        )}
+      </div>
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .case-head {
+    padding-block: clamp(2.5rem, 7vw, 6.5rem) clamp(2.5rem, 5vw, 4.5rem);
+    row-gap: var(--s-7);
+    align-items: end;
+  }
+  .title-block { grid-column: 1 / span 8; }
+  .title-block h1 { margin-top: var(--s-4); max-width: 14em; }
+  .question {
+    margin-top: var(--s-5);
+    font-size: var(--step-2);
+    line-height: 1.3;
+    font-weight: 340;
+    color: var(--ink-2);
+    max-width: 26em;
+  }
+  .case-facts { grid-column: 9 / span 4; align-self: end; }
+  .case-links { padding: 0; list-style: none; }
+  .case-links li + li { margin-top: var(--s-1); }
+  .note { color: var(--ink-2); }
+
+  .case-body { padding-bottom: clamp(4rem, 8vw, 8rem); }
+  .case-grid { border-top: 1px solid var(--line); padding-top: clamp(2.5rem, 5vw, 4rem); }
+  .case-grid > :global(*) { grid-column: 3 / span 7; }
+  .case-grid > :global(:first-child) { margin-top: 0; }
+  .case-grid > :global(h2) { grid-column: 3 / span 8; }
+  .case-grid > :global(.figure) { grid-column: 3 / span 8; margin-block: var(--s-7); }
+  .case-grid > :global(.figure.wide) { grid-column: 2 / span 10; }
+  .case-grid > :global(table) { grid-column: 3 / span 6; }
+
+  .case-nav { padding-bottom: var(--s-8); }
+  .case-nav .grid { border-top: 1px solid var(--line); padding-top: var(--s-5); row-gap: var(--s-5); }
+  .case-nav a { display: grid; gap: var(--s-1); text-decoration: none; color: var(--ink); }
+  .case-nav a:hover .t { text-decoration: underline; text-underline-offset: 0.18em; }
+  .case-nav .t { font-family: var(--serif); font-size: var(--step-1); line-height: 1.25; }
+  .prev { grid-column: 1 / span 4; }
+  .all { grid-column: 5 / span 4; }
+  .next { grid-column: 9 / span 4; text-align: right; }
+
+  @media (max-width: 56rem) {
+    .title-block, .case-facts { grid-column: 1 / -1; }
+    .case-grid > :global(*), .case-grid > :global(h2), .case-grid > :global(.figure), .case-grid > :global(.figure.wide), .case-grid > :global(table) { grid-column: 1 / -1; }
+    .case-grid > :global(p), .case-grid > :global(ol), .case-grid > :global(ul) { grid-column: 1 / span 10; }
+  }
+  @media (max-width: 40rem) {
+    .case-grid > :global(p), .case-grid > :global(ol), .case-grid > :global(ul) { grid-column: 1 / -1; }
+    .prev, .all, .next { grid-column: 1 / -1; text-align: left; }
+  }
+</style>

@@ -1,0 +1,42 @@
+---
+import { site } from '~/data/site';
+import { href } from '~/lib/url';
+import { longDate } from '~/lib/format';
+---
+
+<footer class="site-footer wrap">
+  <div class="grid">
+    <p class="who">
+      {site.name}, {site.location}.<br />
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+    </p>
+    <ul class="nav" aria-label="Footer">
+      {site.nav.map((item) => <li><a href={href(item.href)}>{item.label}</a></li>)}
+    </ul>
+    <p class="colophon">
+      Set in Newsreader, Schibsted Grotesk and Atkinson Hyperlegible Mono. Built with Astro.{' '}
+      <a href={site.sourceUrl}>Source code</a>.
+      Last updated {longDate(site.updated)}.
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding-block: 0 var(--s-8);
+    font-family: var(--sans);
+    font-size: var(--step--1);
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+  .grid { row-gap: var(--s-5); border-top: 1px solid var(--line); padding-top: var(--s-7); }
+  .who { grid-column: 1 / span 4; color: var(--ink); }
+  .nav { grid-column: 5 / span 3; padding: 0; list-style: none; }
+  .nav li + li { margin-top: var(--s-1); }
+  .colophon { grid-column: 9 / span 4; }
+  @media (max-width: 60rem) {
+    .who, .nav, .colophon { grid-column: 1 / -1; }
+    .nav { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); }
+    .nav li + li { margin-top: 0; }
+  }
+</style>

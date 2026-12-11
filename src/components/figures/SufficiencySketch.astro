@@ -1,0 +1,46 @@
+---
+/**
+ * Gene-level calibration: the shape of the question. An illustration with no
+ * data: more classified variants let a gene's own data support a stronger
+ * evidence level, and the thresholds are what the project measures.
+ */
+const levels = [
+  { label: 'None', y: 232 },
+  { label: 'Supporting', y: 184 },
+  { label: 'Moderate', y: 136 },
+  { label: 'Strong', y: 88 },
+];
+const steps = [96, 236, 376, 516];
+const d = `M96 232 H236 V184 H376 V136 H516 V88 H612`;
+---
+
+<svg class="sufficiency" viewBox="0 0 640 300" role="img" aria-labelledby="suff-t suff-d">
+  <title id="suff-t">Illustration: evidence a gene's own data can support, as its classified variants grow</title>
+  <desc id="suff-d">A rising staircase from no gene-specific evidence, through supporting and moderate, to strong. The positions of the steps are unknown and are what the project sets out to estimate. No data is shown.</desc>
+  {levels.map((l) => (
+    <g>
+      <line class="guide" x1="96" x2="612" y1={l.y} y2={l.y} />
+      <text class="level" x="86" y={l.y + 4.5} text-anchor="end">{l.label}</text>
+    </g>
+  ))}
+  <line class="axis" x1="96" x2="612" y1="252" y2="252" />
+  <text class="axis-label" x="612" y="276" text-anchor="end">Classified variants available for the gene</text>
+  <text class="axis-label" x="96" y="56">Strongest evidence level its own data can support</text>
+  {steps.slice(1).map((x) => (
+    <g>
+      <line class="threshold" x1={x} x2={x} y1="60" y2="252" />
+      <text class="q" x={x + 6} y="248">?</text>
+    </g>
+  ))}
+  <path class="stair" d={d} />
+</svg>
+
+<style>
+  .sufficiency { width: 100%; height: auto; overflow: visible; }
+  .guide { stroke: var(--line); stroke-dasharray: 2 4; }
+  .axis { stroke: var(--ink-3); }
+  .level, .axis-label { font-family: var(--sans); font-size: 13px; fill: var(--ink-2); }
+  .threshold { stroke: var(--data); stroke-dasharray: 4 4; stroke-width: 1.25; }
+  .q { font-family: var(--mono); font-size: 13px; fill: var(--data); }
+  .stair { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+</style>

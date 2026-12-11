@@ -1,0 +1,36 @@
+---
+title: Gene-level calibration of variant effect predictors
+summary: A sufficiency map built from ClinVar. For each disease gene, can its own classified variants support a calibration, and up to which evidence level?
+question: For which disease genes is there enough data to calibrate a variant effect predictor for that gene alone, and how strong is the evidence such a calibration can support?
+status: ongoing
+kind: Independent research
+period: Since August 2026
+contribution: The question, the analysis plan and the analysis.
+themes: [Computational biology, Evaluation]
+order: 3
+featured: true
+figure: sufficiency
+---
+import Figure from '~/components/Figure.astro';
+import SufficiencySketch from '~/components/figures/SufficiencySketch.astro';
+
+## Why it matters
+
+When a clinical laboratory classifies a genetic variant, a computational predictor can contribute evidence that the variant is pathogenic (the ACMG/AMP criterion PP3) or benign (BP4). Those predictors are calibrated across all genes at once, so a given score carries the same weight in every gene. Genes differ. A calibration fitted to a gene's own classified variants would be more faithful, but only where the gene has enough of them.
+
+## The approach
+
+Rather than produce a new threshold for every gene, the project builds a sufficiency map: for each disease gene, whether ClinVar holds enough classified variants to support a gene-specific calibration, and the strongest evidence level that gene's own data could justify. The gene list starts from gene–disease relationships classified as Definitive or Strong in GenCC. The analysis does not pool information across genes, because genes cannot be assumed exchangeable for this purpose.
+
+<Figure n={1} kind="illustration">
+  <SufficiencySketch />
+  <Fragment slot="caption">The shape of the question. More classified variants let a gene's own data support stronger evidence. Where each step sits, and which genes clear it, is what the project measures.</Fragment>
+</Figure>
+
+## An earlier version
+
+The project began as a question about whether predictor calibration differs by ancestry. A preprint from February 2026 (Hoffing et al.) had already answered it, so I dropped that version and narrowed the question to genes.
+
+## Where it stands
+
+Ongoing. The concept and the analysis plan are written. There are no results to report yet.

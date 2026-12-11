@@ -1,0 +1,38 @@
+---
+title: Three models of a steel supply chain
+summary: Three successively more explicit models of the same chain, from a cellular-automaton lattice to a discrete-event engine, built during a research internship at IIT Kharagpur.
+question: How does a disruption at one tier of a steel supply chain spread to the others?
+status: ongoing
+kind: Research internship
+period: Since June 2026
+context: IIT Kharagpur
+collaborators:
+  - { name: Prof. Pabitra Mitra, note: advisor }
+contribution: Built the three models and ran the experiments.
+themes: [Simulation]
+order: 4
+featured: true
+figure: lineage
+---
+import Figure from '~/components/Figure.astro';
+import ModelLineage from '~/components/figures/ModelLineage.astro';
+import A from '~/components/A.astro';
+
+## The models
+
+The work went through three models, each more explicit than the last. The lattice fixes only which firms neighbour which. The network fixes who supplies whom. The discrete-event engine fixes when each order, shipment and delay happens.
+
+<Figure n={1} kind="illustration" class="wide">
+  <ModelLineage />
+  <Fragment slot="caption">The three models, drawn schematically. None of the marks are model output.</Fragment>
+</Figure>
+
+## A result
+
+In the discrete-event model, an upstream disruption amplified the variability of orders by up to 24.5 times, the bullwhip effect, and unmet demand could be traced tier by tier.
+
+The <A href="/lab/bullwhip/">Lab</A> has a small textbook model of the bullwhip effect that you can run. It is not this model and does not reproduce its results.
+
+## Where it stands
+
+Ongoing since June 2026. Results have been presented to the group. Nothing is published yet.

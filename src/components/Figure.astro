@@ -1,0 +1,41 @@
+---
+import Provenance from './Provenance.astro';
+
+interface Props {
+  /** Figure number within the page. Figures on a page are a real sequence. */
+  n?: number | string;
+  kind: 'data' | 'illustration' | 'live';
+  source?: string;
+  sourceUrl?: string;
+  note?: string;
+  id?: string;
+  class?: string;
+}
+const { n, kind, source, sourceUrl, note, id, class: className } = Astro.props;
+---
+
+<figure class:list={['figure', className]} id={id}>
+  <div class="figure-body"><slot /></div>
+  <figcaption>
+    <p>
+      {n !== undefined && <span class="figure-n">Figure {n}.</span>}
+      <slot name="caption" />
+    </p>
+    <Provenance kind={kind} source={source} url={sourceUrl} note={note} />
+  </figcaption>
+</figure>
+
+<style>
+  .figure { margin: 0; }
+  figcaption {
+    margin-top: var(--s-4);
+    display: grid;
+    gap: var(--s-2);
+    font-family: var(--sans);
+    font-size: var(--step--1);
+    line-height: 1.5;
+    color: var(--ink-2);
+  }
+  figcaption p { max-width: 44em; }
+  .figure-n { color: var(--ink); font-weight: 600; margin-right: 0.35em; }
+</style>

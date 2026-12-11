@@ -1,0 +1,67 @@
+---
+/** Static previews of the two Lab experiments, drawn at build time from the same code the Lab runs. */
+import { consensusPath, HERO_CONFIG } from '~/lib/field';
+import { simulate, DEFAULTS, TIERS } from '~/lib/bullwhip';
+import { href } from '~/lib/url';
+
+interface Props { wide?: boolean }
+const { wide = false } = Astro.props;
+
+const star = consensusPath(44, 440, { ...HERO_CONFIG, noise: 0.55, shared: 0 }, 3);
+const run = simulate(DEFAULTS);
+// Two rows on one scale: factory orders above, customer demand below.
+const W = 440, H = 440, pad = 24, gap = 36;
+const rowH = (H - 2 * pad - gap) / 2;
+const max = Math.max(...run.demand, ...run.orders[TIERS.length - 1]);
+const pts = (xs: number[], top: number) =>
+  xs.map((v, t) => `${(pad + ((W - 2 * pad) * t) / (xs.length - 1)).toFixed(1)},${(top + rowH - (rowH * v) / max).toFixed(1)}`).join(' ');
+const factory = run.ratios[run.ratios.length - 1];
+---
+
+<ul class:list={['lab-preview', { wide }]}>
+  <li>
+    <a href={href('/lab/agreement/')} class="card">
+      <svg viewBox="-40 -40 520 520" aria-hidden="true"><path d={star} stroke-width="6.8" stroke-linecap="round" /></svg>
+      <span class="t">Agreement</span>
+      <span class="d">Three noisy methods, one known target. See what requiring them to agree buys, and the one error it cannot fix.</span>
+    </a>
+  </li>
+  <li>
+    <a href={href('/lab/bullwhip/')} class="card">
+      <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true">
+        <line class="axis" x1={pad} x2={W - pad} y1={pad + rowH} y2={pad + rowH} />
+        <line class="axis" x1={pad} x2={W - pad} y1={H - pad} y2={H - pad} />
+        <polyline class="orders" points={pts(run.orders[TIERS.length - 1], pad)} />
+        <polyline class="demand" points={pts(run.demand, pad + rowH + gap)} />
+      </svg>
+      <span class="t">Bullwhip</span>
+      <span class="d">Steady customers, a jumpy factory. With the default settings, the factory's orders vary {Math.round(factory)} times as much as customer demand.</span>
+    </a>
+  </li>
+</ul>
+
+<style>
+  .lab-preview {
+    grid-column: 6 / span 7;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--gutter);
+    padding: 0;
+    list-style: none;
+  }
+  .lab-preview.wide { grid-column: 1 / -1; gap: var(--gutter) calc(var(--gutter) * 2); }
+  li { max-width: none; }
+  .card { display: grid; gap: var(--s-2); align-content: start; text-decoration: none; color: var(--ink); }
+  svg { width: 100%; height: auto; aspect-ratio: 1; background: var(--bg-raised); margin-bottom: var(--s-3); transition: background-color var(--t-ui) linear; }
+  .card:hover svg { background: #1b252d; }
+  path { fill: none; stroke: var(--ink); }
+  polyline { fill: none; stroke-width: 2; stroke-linejoin: round; }
+  .axis { stroke: var(--line); }
+  .orders { stroke: var(--data); }
+  .demand { stroke: var(--ink); stroke-width: 2.5; }
+  .t { font-family: var(--serif); font-size: var(--step-2); line-height: 1.2; }
+  .card:hover .t { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.14em; }
+  .d { font-family: var(--sans); font-size: var(--step--1); line-height: 1.45; color: var(--ink-2); }
+  @media (max-width: 56rem) { .lab-preview { grid-column: 1 / -1; } }
+  @media (max-width: 34rem) { .lab-preview { grid-template-columns: 1fr; } }
+</style>

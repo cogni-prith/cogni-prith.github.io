@@ -1,0 +1,153 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '~/layouts/Base.astro';
+import { site } from '~/data/site';
+import { href } from '~/lib/url';
+import { period } from '~/lib/format';
+
+const positions = (await getCollection('positions')).sort((a, b) => a.data.order - b.data.order);
+const research = positions.filter((p) => p.data.kind === 'research');
+const education = positions.filter((p) => p.data.kind === 'education');
+const community = positions.filter((p) => p.data.kind === 'community');
+
+const profile = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  mainEntity: {
+    '@type': 'Person',
+    name: site.name,
+    url: new URL(href('/'), Astro.site).href,
+    alumniOf: { '@type': 'CollegeOrUniversity', name: 'Sister Nivedita University' },
+    sameAs: site.profiles.map((p) => p.url),
+  },
+};
+---
+
+<Base
+  title="About"
+  description="About Prithwish Ghosh: research positions, education, and how he works."
+  ogType="profile"
+  jsonLd={profile}
+>
+  <header class="page-head wrap grid">
+    <h1>About</h1>
+    <div class="bio">
+      <p>
+        I'm a third-year computer engineering student at Sister Nivedita University in Kolkata, and most of my time goes into research.
+      </p>
+      <p>
+        My projects so far span language, biology and simulation. The ones I'm proudest of share a habit: before trusting a number, I look for a second, independent way to measure the same thing. In AjamiMorph that meant keeping only the morphemes that two methods agreed on. In healgap it meant a hidden checker running beside the detector. In the gene calibration project it means asking first whether the data can support a calibration at all.
+      </p>
+      <p>
+        I learn by building. Several of these projects started with a simulator or a data reader written from scratch, such as a railway simulator built because Indian Railways signalling data is not public. I work mostly in Python with PyTorch, and write C and C++ when I want to understand something from the ground up, such as a memory allocator.
+      </p>
+    </div>
+  </header>
+
+  <section class="wrap block" aria-labelledby="positions-title">
+    <div class="grid">
+      <h2 id="positions-title" class="block-title">Research positions</h2>
+      <ol class="timeline">
+        {
+          research.map((p) => (
+            <li class="item">
+              <p class="when meta">{period(p.data.start, p.data.end)}{p.data.mode && `, ${p.data.mode}`}</p>
+              <h3>{p.data.url ? <a href={p.data.url}>{p.data.institution}</a> : p.data.institution}</h3>
+              <p class="role meta">
+                <strong>{p.data.role}</strong>
+                {p.data.unit && <>, {p.data.unit}</>}
+                {p.data.advisors.length > 0 && <>. With {p.data.advisors.join(' and ')}</>}
+              </p>
+              <p class="summary">{p.data.summary}</p>
+              {p.data.research && (
+                <p class="meta related">
+                  <a href={href(`/research/${p.data.research}/`)}>The work</a>
+                </p>
+              )}
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap block" aria-labelledby="education-title">
+    <div class="grid">
+      <h2 id="education-title" class="block-title">Education</h2>
+      <ol class="timeline">
+        {
+          education.map((p) => (
+            <li class="item">
+              <p class="when meta">{period(p.data.start, p.data.end)}</p>
+              <h3>{p.data.institution}</h3>
+              <p class="role meta"><strong>{p.data.role}</strong></p>
+              <p class="summary">{p.data.summary}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap block" aria-labelledby="community-title">
+    <div class="grid">
+      <h2 id="community-title" class="block-title">Also</h2>
+      <ul class="timeline">
+        {
+          community.map((p) => (
+            <li class="item">
+              <h3>{p.data.institution}</h3>
+              <p class="role meta"><strong>{p.data.role}</strong></p>
+              <p class="summary">{p.data.summary}</p>
+            </li>
+          ))
+        }
+        <li class="item">
+          <h3>Reading</h3>
+          <p class="summary">Indian philosophy of language, Bhartṛhari in particular.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap block" aria-labelledby="contact-title">
+    <div class="grid">
+      <h2 id="contact-title" class="block-title">Contact</h2>
+      <div class="timeline contact">
+        <p><a href={`mailto:${site.email}`}>{site.email}</a></p>
+        <ul class="links">
+          {site.profiles.map((p) => <li><a href={p.url}>{p.label}</a></li>)}
+          {site.cvUrl && <li><a href={href(site.cvUrl)}>CV (PDF)</a></li>}
+        </ul>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .page-head { padding-block: clamp(2.5rem, 7vw, 6rem) clamp(3rem, 6vw, 5rem); row-gap: var(--s-6); }
+  .page-head h1 { grid-column: 1 / span 4; }
+  .bio { grid-column: 5 / span 7; }
+  .bio p { font-size: var(--step-1); line-height: 1.5; max-width: 32em; }
+  .bio p:first-child { font-size: var(--step-2); line-height: 1.35; font-weight: 340; }
+  .bio p + p { margin-top: var(--s-5); }
+
+  .block { padding-bottom: clamp(3rem, 6vw, 5rem); }
+  .block .grid { border-top: 1px solid var(--line); padding-top: var(--s-6); row-gap: var(--s-5); }
+  .block-title { grid-column: 1 / span 4; font-family: var(--sans); font-size: var(--step-1); font-weight: 600; letter-spacing: 0; }
+  .timeline { grid-column: 5 / span 7; padding: 0; list-style: none; }
+  .item { max-width: none; }
+  .item + .item { margin-top: var(--s-7); }
+  .item h3 { margin-top: var(--s-2); font-size: var(--step-2); }
+  .item h3 a { color: var(--ink); text-decoration-color: var(--line); }
+  .item .role { margin-top: var(--s-2); }
+  .item .summary { margin-top: var(--s-3); }
+  .related { margin-top: var(--s-3); }
+  .when { margin: 0; }
+  .contact p { font-size: var(--step-2); }
+  .contact .links { margin-top: var(--s-4); }
+
+  @media (max-width: 56rem) {
+    .page-head h1, .bio, .block-title, .timeline { grid-column: 1 / -1; }
+  }
+</style>

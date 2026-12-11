@@ -1,0 +1,49 @@
+# Open questions. Speculative ideas must say so in `standing`.
+
+- id: agreement
+  question: When does agreement between independent methods certify a finding, and when does it only measure an error they share?
+  body: >-
+    AjamiMorph keeps a morpheme when two of three methods find it, and SatQuery AI reports
+    confidence only when two estimates agree. Both rest on the methods failing for different
+    reasons. I want a way to test that assumption before relying on it.
+  standing: Used in published work. The assumption itself is untested.
+  research: ajamimorph
+  order: 1
+
+- id: unseen
+  question: Can a training loop be protected against failures its monitor cannot see, without building a better monitor?
+  body: >-
+    In healgap, a check that re-ran the agent's answer on resampled data removed reward hacks
+    that a rule-based detector missed, and matched a perfect detector. That was one small
+    model in a synthetic setting where resampling is free.
+  standing: Tested once, at small scale.
+  research: healgap
+  order: 2
+
+- id: sufficiency
+  question: How much evidence does a single gene need before its own calibration is better than a genome-wide one?
+  body: >-
+    Variant effect predictors are calibrated across all genes at once. Gene-specific
+    calibration would be more faithful, but only where a gene has enough classified
+    variants to support it.
+  standing: Working on it.
+  research: gene-calibration
+  order: 3
+
+- id: strings
+  question: Which guarantees about distances between strings survive when the strings come from a structured language rather than from all strings?
+  body: >-
+    Results about embedding one string metric into another are usually stated over every
+    string of a given length. Real inputs, from DNA to program text, are far more
+    constrained.
+  standing: Early theoretical work.
+  order: 4
+
+- id: grammar
+  question: Does a grammar that marks its own structure, as Pāṇini's does, make compositional reasoning easier to learn?
+  body: >-
+    Pāṇini's grammar derives words through explicit rules, and Navya-Nyāya built a precise
+    language for stating relations. I suspect structure marked this explicitly is easier to
+    learn from, for models and for people. It would need a careful test.
+  standing: A long-held hunch. Untested.
+  order: 5

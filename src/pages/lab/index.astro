@@ -1,0 +1,25 @@
+---
+import Base from '~/layouts/Base.astro';
+import LabPreview from '~/components/lab/LabPreview.astro';
+import '~/styles/lab.css';
+---
+
+<Base
+  title="The Lab"
+  env="chamber"
+  description="Two small experiments that run in the browser: agreement between noisy methods, and the bullwhip effect in a supply chain."
+>
+  <header class="lab-head wrap grid">
+    <h1>The Lab</h1>
+    <p class="lede">
+      Two experiments you can run in the browser. Both use synthetic input and are computed live. They show mechanisms my research leans on. They are not results from it.
+    </p>
+  </header>
+  <section class="wrap grid entries" aria-label="Experiments">
+    <LabPreview wide />
+  </section>
+</Base>
+
+<style>
+  .entries { padding-bottom: clamp(4rem, 9vw, 8rem); }
+</style>

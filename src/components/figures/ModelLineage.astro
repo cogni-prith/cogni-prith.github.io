@@ -1,0 +1,82 @@
+---
+/**
+ * Supply-chain work: the three successive models, as schematic drawings.
+ * Illustrations only; no output of the actual models is shown.
+ */
+const lattice: { x: number; y: number; s: 0 | 1 | 2 }[] = [];
+for (let j = 0; j < 7; j++) {
+  for (let i = 0; i < 9; i++) {
+    const d = Math.hypot(i - 1.5, j - 1.5);
+    const s = d < 1.6 ? 2 : (i * 7 + j * 3) % 5 < 2 ? 1 : 0;
+    lattice.push({ x: 16 + i * 22, y: 22 + j * 22, s: s as 0 | 1 | 2 });
+  }
+}
+const tiers = [
+  [70, 130],
+  [40, 100, 160],
+  [40, 100, 160],
+  [30, 75, 120, 165],
+];
+const tx = [24, 84, 144, 204];
+const edges: [number, number, number, number, boolean][] = [];
+tiers.slice(0, -1).forEach((ys, t) =>
+  ys.forEach((y0, a) =>
+    tiers[t + 1].forEach((y1, b) => {
+      if ((a + b + t) % 2 === 0 || tiers[t + 1].length < 3) edges.push([tx[t], y0, tx[t + 1], y1, t === 0 && a === 0]);
+    }),
+  ),
+);
+const lanes = [40, 80, 120, 160];
+const events = [
+  [30, 0, 'o'], [62, 1, 'o'], [92, 2, 'o'], [120, 3, 'o'], [150, 3, 'd'],
+  [178, 2, 's'], [196, 1, 's'], [212, 0, 's'], [44, 0, 's'], [104, 1, 's'], [140, 2, 'd'],
+] as const;
+---
+
+<ol class="lineage" aria-label="Three successive models of the supply chain">
+  <li>
+    <svg viewBox="0 0 228 186" role="img" aria-label="A lattice of cells, with a disruption spreading from one corner.">
+      {lattice.map((c) => <rect class={`cell s${c.s}`} x={c.x} y={c.y} width="16" height="16" />)}
+    </svg>
+    <p><span class="n">1.</span> Cellular-automaton lattice. Each cell is a firm; state passes between neighbours.</p>
+  </li>
+  <li>
+    <svg viewBox="0 0 228 186" role="img" aria-label="Four tiers of nodes joined by directed links, with one upstream node disrupted.">
+      {edges.map(([x0, y0, x1, y1, hit]) => <line class:list={['edge', { hit }]} x1={x0} y1={y0} x2={x1} y2={y1} />)}
+      {tiers.map((ys, t) => ys.map((y, k) => <circle class:list={['node', { down: t === 0 && k === 0 }]} cx={tx[t]} cy={y} r="7" />))}
+    </svg>
+    <p><span class="n">2.</span> Directed network. Who supplies whom is explicit; disruptions are sampled by Monte Carlo.</p>
+  </li>
+  <li>
+    <svg viewBox="0 0 228 186" role="img" aria-label="Four timelines, one per tier, with order, shipment and delay events.">
+      {lanes.map((y) => <line class="lane" x1="14" x2="218" y1={y} y2={y} />)}
+      {events.map(([x, lane, k]) => <rect class={`ev ${k}`} x={x - 3} y={lanes[lane] - 9} width="6" height="18" />)}
+    </svg>
+    <p><span class="n">3.</span> Discrete-event engine. Orders, shipments and delays happen at specific times.</p>
+  </li>
+</ol>
+
+<style>
+  .lineage {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gutter);
+    padding: 0; list-style: none;
+  }
+  @media (max-width: 40rem) { .lineage { grid-template-columns: 1fr; } }
+  li { max-width: none; }
+  svg { width: 100%; height: auto; background: var(--bg-raised); }
+  p { margin-top: var(--s-3); font-family: var(--sans); font-size: var(--step--2); line-height: 1.45; color: var(--ink-2); }
+  .n { color: var(--ink); font-weight: 600; }
+  .cell { fill: none; stroke: var(--line); }
+  .cell.s1 { fill: var(--data-3); stroke: none; }
+  .cell.s2 { fill: var(--error); stroke: none; opacity: 0.85; }
+  .edge { stroke: var(--ink-3); stroke-width: 1; }
+  .edge.hit { stroke: var(--error); stroke-dasharray: 3 3; stroke-width: 1.5; }
+  .node { fill: var(--bg); stroke: var(--ink); stroke-width: 1.5; }
+  .node.down { fill: var(--error); stroke: var(--error); }
+  .lane { stroke: var(--line); }
+  .ev.o { fill: var(--data); }
+  .ev.s { fill: var(--ink); }
+  .ev.d { fill: var(--error); }
+</style>

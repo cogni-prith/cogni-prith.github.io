@@ -1,0 +1,54 @@
+---
+/**
+ * The home page figure: a Siemens star measured by three methods. The server
+ * renders a static SVG of the agreed marks; the script replaces it with a
+ * live canvas, which re-measures slowly and shows each method in a loupe.
+ */
+import { consensusPath, HERO_CONFIG } from '~/lib/field';
+
+const SIZE = 960;
+const COLS = 80;
+const d = consensusPath(COLS, SIZE, HERO_CONFIG, 1);
+const dot = (SIZE / COLS) * 0.68;
+---
+
+<div class="field" data-hero-field tabindex="0" role="group" aria-label="Calibration figure" aria-describedby="field-help">
+  <svg class="fallback" viewBox={`0 0 ${SIZE} ${SIZE}`} aria-hidden="true" focusable="false">
+    <path d={d} stroke-width={dot.toFixed(2)} stroke-linecap="round" />
+  </svg>
+  <canvas aria-hidden="true"></canvas>
+</div>
+<p id="field-help" class="visually-hidden">
+  Move the pointer over the figure, or press the arrow keys while it has focus, to see each method's readings in a loupe. Press Escape to hide the loupe.
+</p>
+
+<script>
+  import { initHeroField } from '~/scripts/hero-field';
+  const el = document.querySelector<HTMLElement>('[data-hero-field]');
+  if (el) initHeroField(el);
+</script>
+
+<style>
+  .field {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    touch-action: pan-y;
+    outline-offset: 6px;
+    cursor: crosshair;
+  }
+  .fallback, canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .fallback path { fill: none; stroke: var(--ink); }
+  canvas { opacity: 0; }
+  .field.is-live canvas { opacity: 1; }
+  .field.is-live .fallback { opacity: 0; }
+  /* With JavaScript the live figure makes its own entrance, so the static one waits.
+     If the script never runs, the static figure appears after a moment anyway. */
+  :global(.js) .field:not(.is-live) .fallback { opacity: 0; animation: reveal-fallback 0s 2.5s forwards; }
+  @keyframes reveal-fallback { to { opacity: 1; } }
+</style>

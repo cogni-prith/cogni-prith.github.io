@@ -1,0 +1,152 @@
+---
+import Base from '~/layouts/Base.astro';
+import Figure from '~/components/Figure.astro';
+import A from '~/components/A.astro';
+import { consensusPath, HERO_CONFIG } from '~/lib/field';
+import { SLIDERS, toSlider } from '~/lib/sliders';
+import { href } from '~/lib/url';
+import '~/styles/lab.css';
+
+const SIZE = 960;
+const COLS = 80;
+const d = consensusPath(COLS, SIZE, HERO_CONFIG, 1);
+---
+
+<Base
+  title="Agreement"
+  env="chamber"
+  description="An experiment you can run: three noisy methods measure a known target. What does requiring them to agree buy, and what can it not fix?"
+>
+  <header class="lab-head wrap grid">
+    <p class="crumb"><a href={href('/lab/')}>The Lab</a></p>
+    <h1>Agreement</h1>
+    <p class="lede">
+      Three methods measure the same known target, a Siemens star, and each fails in its own way. Set how badly each one fails, how many must agree, and whether they share an error. Then compare what agreement finds with the star itself.
+    </p>
+  </header>
+
+  <section class="instrument wrap grid" data-agreement-lab aria-label="Experiment">
+    <div class="stage">
+      <Figure kind="live">
+        <div class="plate" data-plate tabindex="0" role="group" aria-label="Measured star" aria-describedby="plate-help">
+          <svg class="fallback" viewBox={`0 0 ${SIZE} ${SIZE}`} aria-hidden="true">
+            <path d={d} stroke-width="8.2" stroke-linecap="round" />
+          </svg>
+          <canvas aria-hidden="true"></canvas>
+        </div>
+        <Fragment slot="caption">
+          Dots mark cells where enough methods agree. Inside the loupe each cell shows three bars, one per method, and a red underline where the agreed answer is wrong about the star.
+          <span id="plate-help" class="visually-hidden">Move the pointer over the star, or use the arrow keys while it has focus, to move the loupe.</span>
+        </Fragment>
+      </Figure>
+    </div>
+
+    <form class="controls" aria-label="Settings">
+      <fieldset>
+        <legend>How each method fails</legend>
+        <div class="control">
+          <div class="row"><label for="blur">A blurs</label><output for="blur" data-out="blur"></output></div>
+          <input id="blur" name="blur" type="range" min="0" max="100" step="1" value={toSlider(HERO_CONFIG.blur, SLIDERS.blur)} />
+        </div>
+        <div class="control">
+          <div class="row"><label for="noise">B is noisy</label><output for="noise" data-out="noise"></output></div>
+          <input id="noise" name="noise" type="range" min="0" max="100" step="1" value={toSlider(HERO_CONFIG.noise, SLIDERS.noise)} />
+        </div>
+        <div class="control">
+          <div class="row"><label for="jitter">C reads off position</label><output for="jitter" data-out="jitter"></output></div>
+          <input id="jitter" name="jitter" type="range" min="0" max="100" step="1" value={toSlider(HERO_CONFIG.jitter, SLIDERS.jitter)} />
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>An error all three share</legend>
+        <div class="control">
+          <div class="row"><label for="shared">Shared error</label><output for="shared" data-out="shared"></output></div>
+          <input id="shared" name="shared" type="range" min="0" max="100" step="1" value="0" />
+          <p class="hint">The same error is added to every method's reading of a cell. Agreement cannot see it.</p>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Methods that must agree</legend>
+        <div class="choice" role="radiogroup" aria-label="Methods that must agree">
+          {[1, 2, 3].map((k) => (
+            <label>
+              <input type="radio" name="threshold" value={k} checked={k === HERO_CONFIG.threshold} />
+              <span>{k} of 3</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <div class="actions">
+        <button class="button" type="button" data-remeasure>Measure again</button>
+        <button class="button" type="button" data-reset>Reset</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="wrap grid results" aria-label="Results">
+    <div class="score">
+      <table class="readings">
+        <caption>Each method and the agreed answer, scored against the star</caption>
+        <thead>
+          <tr><th scope="col"><span class="visually-hidden">Method</span></th><th scope="col">Precision</th><th scope="col">Recall</th><th scope="col">Cells marked</th></tr>
+        </thead>
+        <tbody data-score>
+          <tr><th scope="row">A, blurred</th><td class="n">–</td><td class="n">–</td><td class="n">–</td></tr>
+          <tr><th scope="row">B, noisy</th><td class="n">–</td><td class="n">–</td><td class="n">–</td></tr>
+          <tr><th scope="row">C, off position</th><td class="n">–</td><td class="n">–</td><td class="n">–</td></tr>
+          <tr class="agreed"><th scope="row">Agreed</th><td class="n">–</td><td class="n">–</td><td class="n">–</td></tr>
+        </tbody>
+      </table>
+      <p class="meta explain">Precision: of the cells marked, the share that are dark in the star. Recall: of the dark cells, the share that were marked.</p>
+    </div>
+    <div class="perm">
+      <h2 class="perm-title">Is the agreement more than chance?</h2>
+      <p class="meta">
+        Shuffle which cells methods B and C marked, keeping how many each marked, and count how often all three still land on the same cell. This is the test used in <A href="/research/ajamimorph/">AjamiMorph</A>.
+      </p>
+      <button class="button" type="button" data-perm>Run 500 shuffles</button>
+      <svg class="hist" viewBox="0 0 480 150" data-hist aria-hidden="true"></svg>
+      <p class="perm-result" data-perm-result aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="lab-notes wrap grid" aria-labelledby="try-title">
+    <h2 id="try-title">Things to try</h2>
+    <div class="prose">
+      <ul>
+        <li>Raise the shared error. Every method flips together, so the agreed answer is wrong exactly where they all are, and requiring three of three does not help.</li>
+        <li>Switch between 1, 2 and 3 of 3. Requiring more agreement raises precision and lowers recall. AjamiMorph chose two of three for a compact inventory.</li>
+        <li>Push all three methods to their noisiest. Agreement drops toward what the shuffles produce, and the test stops calling it more than chance.</li>
+        <li>Look at the centre, where the spokes are finest. Blur and position error leave two of the three methods close to guessing there, so the agreed answer is often wrong even though each failure has a different cause.</li>
+      </ul>
+      <p>
+        The target is synthetic and known, which is the point: it lets the agreed answer be scored. In real work the target is unknown, and agreement is the evidence. That is why the shared-error case matters.
+      </p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { initAgreementLab } from '~/scripts/agreement-lab';
+  const el = document.querySelector<HTMLElement>('[data-agreement-lab]');
+  if (el) initAgreementLab(el);
+</script>
+
+<style>
+  .plate { position: relative; width: 100%; aspect-ratio: 1; cursor: crosshair; touch-action: pan-y; outline-offset: 6px; }
+  .plate svg, .plate canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .plate path { fill: none; stroke: var(--ink); }
+  .plate canvas { opacity: 0; }
+  .plate.is-live canvas { opacity: 1; }
+  .plate.is-live .fallback { opacity: 0; }
+
+  .results { row-gap: var(--s-7); padding-bottom: clamp(3rem, 6vw, 5rem); }
+  .score { grid-column: 1 / span 6; }
+  .explain { margin-top: var(--s-3); }
+  .perm { grid-column: 8 / span 5; display: grid; gap: var(--s-3); align-content: start; }
+  .perm-title { font-size: var(--step-1); line-height: 1.3; }
+  .perm .button { width: max-content; }
+  .hist { width: 100%; height: auto; margin-top: var(--s-2); }
+  .perm-result { font-family: var(--sans); font-size: var(--step--1); color: var(--ink); min-height: 3em; }
+  @media (max-width: 56rem) { .score, .perm { grid-column: 1 / -1; } }
+</style>

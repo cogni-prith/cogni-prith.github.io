@@ -1,0 +1,72 @@
+# Research positions, education and communities.
+# Only list a position after the people involved are comfortable being named.
+
+- id: ucsc-aiea
+  institution: University of California, Santa Cruz
+  unit: AIEA Lab
+  role: Researcher
+  start: "2026-09"
+  mode: remote
+  advisors: [Prof. Leilani Gilpin]
+  summary: >-
+    Building a benchmark for how a language model's country of origin shapes its answers
+    to geopolitical questions, across models from many countries. Learning mechanistic
+    interpretability alongside it.
+  kind: research
+  order: 1
+
+- id: mit-csail
+  institution: Massachusetts Institute of Technology
+  unit: CSAIL, Prof. Manolis Kellis' group
+  role: Research intern
+  start: "2026-07"
+  mode: remote
+  advisors: []
+  summary: >-
+    Contributing to Mantis, a visual data science platform for exploring large biological
+    datasets.
+  kind: research
+  order: 2
+
+- id: iit-kgp
+  institution: Indian Institute of Technology Kharagpur
+  role: Research intern
+  start: "2026-06"
+  advisors: [Prof. Pabitra Mitra]
+  summary: >-
+    Modelling disruption in steel supply chains with three successive models: a
+    cellular-automaton lattice, a directed network with Monte Carlo sampling, and a
+    discrete-event engine.
+  research: supply-chain
+  kind: research
+  order: 3
+
+- id: aethersaga
+  institution: Aethersaga AI
+  url: "https://www.aethersaga.dev/"
+  role: Research student
+  start: "2025"
+  advisors: [Dr. Swarup Kr Ghosh, Dr. Sayani Mondal]
+  summary: >-
+    NLP for languages with little annotated data. Co-author of AjamiMorph, presented at the
+    AbjadNLP workshop at EACL 2026.
+  research: ajamimorph
+  kind: research
+  order: 4
+
+- id: snu
+  institution: Sister Nivedita University, Kolkata
+  role: B.Tech in Computer Engineering
+  end: "2028"
+  summary: >-
+    Third year. Expected to graduate in 2028. Coursework includes machine learning, linear
+    algebra, probability and statistics, algorithms and operating systems.
+  kind: education
+  order: 5
+
+- id: communities
+  institution: Google Developer Groups on Campus (SNU) and Skepsis
+  role: Technical member
+  summary: Student groups for machine learning and software.
+  kind: community
+  order: 6

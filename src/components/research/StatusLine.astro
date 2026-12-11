@@ -1,0 +1,20 @@
+---
+const words = { published: 'Published', completed: 'Completed', ongoing: 'Ongoing', exploratory: 'Exploratory' } as const;
+interface Props { status: keyof typeof words; kind?: string; period?: string }
+const { status, kind, period } = Astro.props;
+---
+
+<p class="status-line">
+  <span class="status" data-status={status}>{words[status]}</span>
+  {kind && <span class="kind">{kind}</span>}
+  {period && <span class="period">{period}</span>}
+</p>
+
+<style>
+  .status-line {
+    display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4);
+    font-family: var(--sans); font-size: var(--step--1); line-height: 1.45;
+    color: var(--ink-2);
+    max-width: none;
+  }
+</style>

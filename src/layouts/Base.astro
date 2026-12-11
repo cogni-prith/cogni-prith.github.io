@@ -1,0 +1,86 @@
+---
+import '~/styles/global.css';
+import { Font, fontData } from 'astro:assets';
+import Header from '~/components/Header.astro';
+import Footer from '~/components/Footer.astro';
+import { site } from '~/data/site';
+import { href } from '~/lib/url';
+
+interface Props {
+  /** Page title without the site name. Omit on the home page. */
+  title?: string;
+  description?: string;
+  /** 'chamber' switches the page to the dark instrument environment used by the Lab. */
+  env?: 'paper' | 'chamber';
+  ogImage?: string;
+  ogType?: 'website' | 'article' | 'profile';
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description = site.description,
+  env = 'paper',
+  ogImage = '/og.png',
+  ogType = 'website',
+  jsonLd,
+  noindex = false,
+} = Astro.props;
+
+const fullTitle = title ? `${title} | ${site.name}` : site.title;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const image = new URL(href(ogImage), Astro.site).href;
+const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+// Preload only the Latin, upright file of the two text faces (the first variant of each in astro.config.mjs).
+const preloads = (['--font-serif', '--font-sans'] as const)
+  .map((v) => fontData[v]?.find((f) => f.style === 'normal')?.src[0]?.url)
+  .filter((u): u is string => Boolean(u));
+---
+
+<!doctype html>
+<html lang="en" data-env={env === 'chamber' ? 'chamber' : undefined}>
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta name="author" content={site.name} />
+    <meta name="theme-color" content={env === 'chamber' ? '#0d1318' : '#ebece9'} />
+    <link rel="icon" href={href('/favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={href('/apple-touch-icon.png')} />
+    <link rel="sitemap" href={href('/sitemap-index.xml')} />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A Siemens star drawn in dots: the marks where at least two of three measuring methods agree." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+
+    {preloads.map((url) => <link rel="preload" href={url} as="font" type="font/woff2" crossorigin />)}
+    <Font cssVariable="--font-serif" />
+    <Font cssVariable="--font-sans" />
+    <Font cssVariable="--font-mono" />
+
+    {ld.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

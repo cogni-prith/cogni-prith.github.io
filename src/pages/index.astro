@@ -1,0 +1,288 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '~/layouts/Base.astro';
+import Figure from '~/components/Figure.astro';
+import CalibrationField from '~/components/hero/CalibrationField.astro';
+import UpSet from '~/components/figures/UpSet.astro';
+import HackRateChart from '~/components/figures/HackRateChart.astro';
+import StatusLine from '~/components/research/StatusLine.astro';
+import LabPreview from '~/components/lab/LabPreview.astro';
+import { site } from '~/data/site';
+import { href } from '~/lib/url';
+
+const research = (await getCollection('research')).sort((a, b) => a.data.order - b.data.order);
+const byId = Object.fromEntries(research.map((r) => [r.id, r]));
+const questions = (await getCollection('questions')).sort((a, b) => a.data.order - b.data.order);
+const [paper, study] = [byId['ajamimorph'], byId['healgap']];
+const smaller = research.filter((r) => r.data.featured && !['ajamimorph', 'healgap'].includes(r.id));
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  url: new URL(href('/'), Astro.site).href,
+  email: `mailto:${site.email}`,
+  jobTitle: 'Undergraduate researcher',
+  description: site.description,
+  affiliation: { '@type': 'CollegeOrUniversity', name: 'Sister Nivedita University' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Kolkata', addressCountry: 'IN' },
+  knowsAbout: ['Machine learning', 'Natural language processing', 'Computational biology', 'Evaluation of machine learning systems'],
+  sameAs: site.profiles.map((p) => p.url),
+};
+---
+
+<Base jsonLd={person}>
+  <section class="hero wrap grid" aria-labelledby="name">
+    <div class="intro">
+      <h1 id="name" class="name">Prithwish<br />Ghosh</h1>
+      <p class="lede">
+        I work on machine learning and on the measurements we use to judge it. Most of my projects come back to one question: is the number we report evidence of the thing we claim?
+      </p>
+      <p class="where">
+        Third-year computer engineering student at Sister Nivedita University, Kolkata. Research with groups at UC Santa Cruz, MIT CSAIL and IIT Kharagpur.
+      </p>
+      <ul class="links hero-links">
+        <li><a href={href('/research/')}>Research</a></li>
+        <li><a href={href('/publications/')}>Publications</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <Figure n={1} kind="live" class="plate">
+      <CalibrationField />
+      <Fragment slot="caption">
+        A Siemens star, the standard target for testing resolution, measured by three methods that fail differently: one blurs, one is noisy, one reads slightly off position. A dot marks a cell where at least two agree. Near the centre, where the spokes are finest, two of the three methods are close to guessing, and agreement fails with them.
+        <span class="readout" data-field-readout></span>
+      </Fragment>
+    </Figure>
+  </section>
+
+  <section class="thread section wrap grid" aria-labelledby="thread-title">
+    <h2 id="thread-title">One question, several fields</h2>
+    <div class="thread-text">
+      <p>
+        In <a href={href('/research/ajamimorph/')}>AjamiMorph</a> we kept a morpheme only when two of three unrelated methods found it, then checked that their agreement was more than chance. In <a href={href('/research/healgap/')}>healgap</a> the hack rate a detector reported fell while the true rate stayed high, and a check that re-ran the agent's answer on resampled data was what closed the gap. In <a href={href('/research/#other-work')}>SatQuery AI</a> the system reports confidence only when two independent estimates agree.
+      </p>
+      <p>
+        The fields differ. The habit is the same: find a second, independent way to see the thing, and say plainly when the two disagree.
+      </p>
+    </div>
+  </section>
+
+  <section class="selected section wrap" aria-labelledby="selected-title">
+    <div class="grid section-head">
+      <h2 id="selected-title">Selected research</h2>
+      <p class="section-note">Ordered by the evidence behind each piece: published work first, work in progress last.</p>
+    </div>
+
+    <article class="feature grid">
+      <div class="feature-figure">
+        <Figure n={2} kind="data" source="Bharati et al. (2026)" sourceUrl="https://aclanthology.org/2026.abjadnlp-1.23/">
+          <UpSet compact />
+          <Fragment slot="caption">Candidate segments by the methods that found them. Dark bars, found by at least two methods, were kept.</Fragment>
+        </Figure>
+      </div>
+      <div class="feature-text">
+        <StatusLine status={paper.data.status} kind={paper.data.kind} />
+        <h3><a href={href(`/research/${paper.id}/`)}>{paper.data.title}</a></h3>
+        <p>{paper.data.summary}</p>
+        <p class="meta">With Soumedhik Bharati, Shibam Mandal, Swarup Kr Ghosh and Sayani Mondal. My part: {paper.data.contribution.toLowerCase()}</p>
+        <ul class="links">
+          <li><a href={href(`/research/${paper.id}/`)}>How it works</a></li>
+          <li><a href="https://aclanthology.org/2026.abjadnlp-1.23/">Paper</a></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="feature feature--flip grid">
+      <div class="feature-text">
+        <StatusLine status={study.data.status} kind="Study with code, data and report" />
+        <h3><a href={href(`/research/${study.id}/`)}>{study.data.title}</a></h3>
+        <p>{study.data.summary}</p>
+        <p class="meta">With Rupam, for the Lexsi Labs hackathon, November 2026.</p>
+        <ul class="links">
+          <li><a href={href(`/research/${study.id}/`)}>Findings and limits</a></li>
+          <li><a href="https://github.com/cogni-prith/healgap">Code</a></li>
+        </ul>
+      </div>
+      <div class="feature-figure">
+        <Figure n={3} kind="data" source="the healgap report" sourceUrl="https://github.com/cogni-prith/healgap/blob/main/docs/REPORT.md">
+          <HackRateChart only={['filter_rule', 'iso_fix']} />
+          <Fragment slot="caption">Two of the six training setups. With a rule detector the flagged rate falls and the true rate does not; checking answers on resampled data removes the hacks.</Fragment>
+        </Figure>
+      </div>
+    </article>
+
+    <div class="smaller grid">
+      {
+        smaller.map((r) => (
+          <article class="small">
+            <StatusLine status={r.data.status} kind={r.data.kind} />
+            <h3><a href={href(`/research/${r.id}/`)}>{r.data.title}</a></h3>
+            <p class="small-q">{r.data.question}</p>
+            <p>{r.data.summary}</p>
+          </article>
+        ))
+      }
+    </div>
+    <p class="more"><a href={href('/research/')}>All research, and shorter projects</a></p>
+  </section>
+
+  <section class="lab-band" data-env="chamber" aria-labelledby="lab-title">
+    <div class="wrap grid">
+      <div class="lab-intro">
+        <h2 id="lab-title">The Lab</h2>
+        <p>
+          Two small experiments you can run in the browser. They show mechanisms my research leans on, with synthetic input and nothing hidden.
+        </p>
+        <p class="more"><a href={href('/lab/')}>Open the Lab</a></p>
+      </div>
+      <LabPreview />
+    </div>
+  </section>
+
+  <section id="questions" class="questions section wrap" aria-labelledby="questions-title">
+    <div class="grid section-head">
+      <h2 id="questions-title">Questions I keep returning to</h2>
+      <p class="section-note">Each says how far I have taken it. The last one is a hunch.</p>
+    </div>
+    <ul class="q-list">
+      {
+        questions.map((q) => (
+          <li class="q grid">
+            <p class="q-text">{q.data.question}</p>
+            <div class="q-body">
+              <p>{q.data.body}</p>
+              <p class="q-standing">
+                {q.data.standing}
+                {q.data.research && (
+                  <>
+                    {' '}
+                    <a href={href(`/research/${q.data.research}/`)}>Related work</a>
+                  </>
+                )}
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section id="contact" class="contact section wrap grid" aria-labelledby="contact-title">
+    <h2 id="contact-title">Write to me</h2>
+    <div class="contact-body">
+      <p>About research collaborations, open positions, or anything on this page. I'm in Kolkata, on India Standard Time (UTC+5:30).</p>
+      <p class="email"><a href={`mailto:${site.email}`}>{site.email}</a></p>
+      <ul class="profiles">
+        {site.profiles.map((p) => <li><a href={p.url}>{p.label}</a></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding-block: clamp(1.5rem, 4vw, 3.5rem) clamp(3rem, 7vw, 6rem);
+    row-gap: var(--s-7);
+    align-items: start;
+  }
+  .intro { grid-column: 1 / span 5; padding-top: clamp(0.5rem, 3vw, 3rem); }
+  .name {
+    font-size: var(--step-5);
+    font-weight: 300;
+    line-height: 0.94;
+    letter-spacing: -0.028em;
+  }
+  .lede {
+    margin-top: var(--s-6);
+    font-size: var(--step-2);
+    line-height: 1.32;
+    font-weight: 350;
+    max-width: 20em;
+  }
+  .where {
+    margin-top: var(--s-5);
+    font-family: var(--sans);
+    font-size: var(--step--1);
+    line-height: 1.5;
+    color: var(--ink-2);
+    max-width: 30em;
+  }
+  .hero-links { margin-top: var(--s-5); font-size: var(--step-0); gap: var(--s-2) var(--s-6); }
+  @media (prefers-reduced-motion: no-preference) {
+    .lede, .where, .hero-links { animation: rise 900ms var(--ease-out) both; }
+    .lede { animation-delay: 160ms; }
+    .where { animation-delay: 300ms; }
+    .hero-links { animation-delay: 420ms; }
+  }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+  .hero :global(.plate) { grid-column: 7 / span 6; }
+  .readout { display: block; margin-top: var(--s-2); color: var(--ink); min-height: 4.5em; }
+  @media (min-width: 56rem) { .readout { min-height: 3em; } }
+
+  .section-head { align-items: baseline; row-gap: var(--s-3); margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+  .section-head h2 { grid-column: 1 / span 7; }
+  .section-note { grid-column: 9 / span 4; font-family: var(--sans); font-size: var(--step--1); color: var(--ink-2); }
+
+  .thread { row-gap: var(--s-5); }
+  .thread h2 { grid-column: 1 / span 4; font-size: var(--step-2); line-height: 1.2; }
+  .thread-text { grid-column: 5 / span 7; }
+  .thread-text p { font-size: var(--step-2); line-height: 1.38; font-weight: 340; max-width: 30em; }
+  .thread-text p + p { margin-top: var(--s-5); }
+
+  .selected { padding-top: clamp(2rem, 4vw, 3rem); }
+  .feature { align-items: center; row-gap: var(--s-6); }
+  .feature + .feature { margin-top: clamp(4rem, 9vw, 8rem); }
+  .feature-figure { grid-column: 1 / span 7; }
+  .feature-text { grid-column: 9 / span 4; }
+  .feature--flip .feature-text { grid-column: 1 / span 4; grid-row: 1; }
+  .feature--flip .feature-figure { grid-column: 6 / span 7; grid-row: 1; }
+  .feature h3 { margin-top: var(--s-3); font-size: var(--step-3); }
+  .feature h3 a, .small h3 a { color: var(--ink); text-decoration: none; }
+  .feature h3 a:hover, .small h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.12em; }
+  .feature-text > p:not(.meta) { margin-top: var(--s-4); }
+  .feature-text .meta { margin-top: var(--s-4); }
+  .feature-text .links { margin-top: var(--s-4); }
+
+  .smaller { margin-top: clamp(4rem, 9vw, 8rem); row-gap: var(--s-7); }
+  .small { grid-column: span 6; border-top: 1px solid var(--line); padding-top: var(--s-5); }
+  .small h3 { margin-top: var(--s-3); font-size: var(--step-2); }
+  .small-q { margin-top: var(--s-3); font-style: italic; color: var(--ink-2); }
+  .small p + p { margin-top: var(--s-3); }
+  .more { margin-top: var(--s-7); font-family: var(--sans); font-size: var(--step-0); }
+
+  .lab-band { background: var(--bg); color: var(--ink); padding-block: clamp(4rem, 9vw, 8rem); }
+  .lab-band .grid { row-gap: var(--s-7); align-items: start; }
+  .lab-intro { grid-column: 1 / span 4; }
+  .lab-intro p { margin-top: var(--s-4); color: var(--ink-2); }
+  .lab-intro .more { margin-top: var(--s-5); }
+
+  .questions { padding-top: clamp(4rem, 9vw, 8rem); }
+  .q-list { padding: 0; list-style: none; }
+  .q { max-width: none; row-gap: var(--s-3); padding-block: var(--s-6); border-top: 1px solid var(--line); }
+  .q-text { grid-column: 1 / span 6; font-size: var(--step-2); line-height: 1.28; font-weight: 350; max-width: 22em; }
+  .q-body { grid-column: 8 / span 5; }
+  .q-body p { font-size: var(--step-0); }
+  .q-standing { margin-top: var(--s-3); font-family: var(--sans); font-size: var(--step--1); color: var(--ink-2); }
+
+  .contact { row-gap: var(--s-5); }
+  .contact h2 { grid-column: 1 / span 5; }
+  .contact-body { grid-column: 7 / span 6; }
+  .email { margin-top: var(--s-5); font-size: var(--step-3); line-height: 1.15; overflow-wrap: anywhere; }
+  .email a { text-decoration-thickness: 1px; }
+  .profiles { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); margin-top: var(--s-6); padding: 0; list-style: none; font-family: var(--sans); font-size: var(--step--1); }
+
+  @media (max-width: 56rem) {
+    .intro { grid-column: 1 / -1; padding-top: 0; }
+    .hero :global(.plate) { grid-column: 1 / -1; max-width: 40rem; }
+    .thread h2, .thread-text { grid-column: 1 / -1; }
+    .section-head h2, .section-note { grid-column: 1 / -1; }
+    .feature-figure, .feature-text, .feature--flip .feature-text, .feature--flip .feature-figure { grid-column: 1 / -1; grid-row: auto; }
+    .feature-text { grid-row: 1; }
+    .feature-figure, .feature--flip .feature-figure { grid-row: 2; }
+    .small { grid-column: 1 / -1; }
+    .lab-intro { grid-column: 1 / -1; }
+    .q-text, .q-body { grid-column: 1 / -1; }
+    .contact h2, .contact-body { grid-column: 1 / -1; }
+  }
+</style>

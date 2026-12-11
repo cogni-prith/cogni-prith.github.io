@@ -1,0 +1,42 @@
+---
+/**
+ * Says what a figure is: published data (with its source), an illustration
+ * that is not data, or something computed live from synthetic input.
+ */
+interface Props {
+  kind: 'data' | 'illustration' | 'live';
+  source?: string;
+  url?: string;
+  note?: string;
+}
+const { kind, source, url, note } = Astro.props;
+---
+
+<span class="provenance" data-kind={kind}>
+  {kind === 'data' && <>Data from {url ? <a href={url}>{source}</a> : source}.</>}
+  {kind === 'illustration' && <>Illustration, not data.</>}
+  {kind === 'live' && <>Computed live in your browser from synthetic input. Not a research result.</>}
+  {note && <> {note}</>}
+</span>
+
+<style>
+  .provenance {
+    display: inline-block;
+    font-family: var(--sans);
+    font-size: var(--step--2);
+    line-height: 1.45;
+    color: var(--ink-2);
+  }
+  .provenance::before {
+    content: '';
+    display: inline-block;
+    width: 0.62em;
+    height: 0.62em;
+    margin-right: 0.5em;
+    vertical-align: 0.02em;
+    border: 1.5px solid var(--data);
+  }
+  .provenance[data-kind='data']::before { background: var(--data); }
+  .provenance[data-kind='illustration']::before { border-style: dashed; }
+  .provenance[data-kind='live']::before { border-radius: 50%; background: radial-gradient(circle, var(--data) 32%, transparent 36%); }
+</style>

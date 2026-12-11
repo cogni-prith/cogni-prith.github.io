@@ -1,0 +1,84 @@
+# Publications and other citable outputs.
+# type: peer-reviewed | preprint | under-review | report | software
+# Only add work that is public. Accepted-but-unpublished papers stay out
+# until they appear (see docs/CONTENT-GUIDE.md).
+
+- id: ajamimorph-2026
+  title: "AjamiMorph: Zero-Annotation Morphological Discovery for Hausa Ajami via Multi-Method Consensus"
+  authors: [Soumedhik Bharati, Shibam Mandal, Prithwish Ghosh, Swarup Kr Ghosh, Sayani Mondal]
+  self: Prithwish Ghosh
+  venue: "Proceedings of the 2nd Workshop on NLP for Languages Using Arabic Script (AbjadNLP 2026)"
+  venueNote: "Workshop at EACL 2026, Rabat, Morocco"
+  year: 2026
+  date: "2026-03-28"
+  pages: "166–171"
+  type: peer-reviewed
+  typeLabel: Peer-reviewed workshop paper
+  presentation: "Oral presentation (online), Session 2: Morphology"
+  summary: >-
+    Hausa written in Arabic script has no annotated corpora for morphology. AjamiMorph
+    discovers morphemes without annotation by keeping only the segments that at least two of
+    three unsupervised methods agree on, and tests that agreement against chance. On a
+    637,414-token corpus it finds 1,611 morphemes, covers 99.9% of the corpus and recovers
+    77.8% of known Hausa affixes. The paper also reports what failed: Arabic-script
+    assumptions and LLM-first annotation.
+  contribution: Implementation and experiments.
+  doi: "10.18653/v1/2026.abjadnlp-1.23"
+  links:
+    - { label: ACL Anthology, url: "https://aclanthology.org/2026.abjadnlp-1.23/" }
+    - { label: PDF, url: "https://aclanthology.org/2026.abjadnlp-1.23.pdf" }
+    - { label: DOI, url: "https://doi.org/10.18653/v1/2026.abjadnlp-1.23" }
+    - { label: Code and morpheme inventory, url: "https://github.com/Soumedhik/AjamiMorph" }
+  research: ajamimorph
+  bibtex: |-
+    @inproceedings{bharati-etal-2026-ajamimorph,
+      title = "{A}jami{M}orph: Zero-Annotation Morphological Discovery for {H}ausa Ajami via Multi-Method Consensus",
+      author = "Bharati, Soumedhik and Mandal, Shibam and Ghosh, Prithwish and Ghosh, Swarup Kr and Mondal, Sayani",
+      booktitle = "Proceedings of the 2nd Workshop on {NLP} for Languages Using {A}rabic Script",
+      month = mar,
+      year = "2026",
+      address = "Rabat, Morocco",
+      publisher = "Association for Computational Linguistics",
+      url = "https://aclanthology.org/2026.abjadnlp-1.23/",
+      doi = "10.18653/v1/2026.abjadnlp-1.23",
+      pages = "166--171"
+    }
+
+- id: healgap-report-2026
+  title: "Does a self-healing loop fix the hacks its detector cannot see?"
+  authors: [Prithwish Ghosh, Rupam]
+  self: Prithwish Ghosh
+  venue: "Technical report with code, data and adapters"
+  venueNote: "Lexsi Labs hackathon, Track 3"
+  year: 2026
+  date: "2026-11-16"
+  type: report
+  typeLabel: Technical report, not peer reviewed
+  summary: >-
+    A reduced-profile study of reward hacking in a self-healing agent loop, with a hidden
+    checker that measures the true hack rate next to the reported one. Every number in the
+    report traces to a run file.
+  contribution: Environment, verifiers, ground truth, detectors and the heal loop.
+  links:
+    - { label: Report, url: "https://github.com/cogni-prith/healgap/blob/main/docs/REPORT.md" }
+    - { label: Code, url: "https://github.com/cogni-prith/healgap" }
+    - { label: Runs and data, url: "https://huggingface.co/datasets/cognitive-prith/healgap-runs" }
+  research: healgap
+
+- id: diffeqflux-1093
+  title: "Fix ODERNN discarding the hidden state between steps"
+  authors: [Prithwish Ghosh]
+  self: Prithwish Ghosh
+  venue: "DiffEqFlux.jl (SciML), pull request #1093"
+  year: 2026
+  date: "2026-11-30"
+  type: software
+  typeLabel: Merged open-source contribution
+  summary: >-
+    ODERNN solved one ODE from the first hidden state across every time point, so with an
+    RNN or GRU cell each output depended only on the first input and the current one. The
+    fix evolves each hidden state by the ODE over the interval before the cell sees the next
+    input, following Rubanova et al. (2019), with regression tests and stricter checks on the
+    time vector. Merged on 30 November 2026.
+  links:
+    - { label: Pull request, url: "https://github.com/SciML/DiffEqFlux.jl/pull/1093" }

@@ -1,0 +1,59 @@
+/* Shared by the Lab experiments: plate, control panel and readouts. */
+.lab-head { padding-block: clamp(2rem, 6vw, 5rem) clamp(2rem, 4vw, 3.5rem); row-gap: var(--s-5); align-items: end; }
+.lab-head h1 { grid-column: 1 / span 5; }
+.lab-head .lede { grid-column: 6 / span 6; font-size: var(--step-1); line-height: 1.45; color: var(--ink-2); max-width: 34em; }
+.lab-head .crumb { grid-column: 1 / -1; font-family: var(--sans); font-size: var(--step--1); }
+
+.instrument { row-gap: var(--s-7); align-items: start; padding-bottom: clamp(3rem, 6vw, 5rem); }
+.instrument .stage { grid-column: 1 / span 7; }
+.instrument .controls { grid-column: 9 / span 4; }
+
+.controls { display: grid; gap: var(--s-6); font-family: var(--sans); font-size: var(--step--1); }
+.controls fieldset { border: 0; padding: 0; display: grid; gap: var(--s-4); min-width: 0; }
+.controls legend { font-weight: 600; color: var(--ink); margin-bottom: var(--s-3); padding: 0; }
+.control { display: grid; gap: var(--s-2); }
+.control .row { display: flex; justify-content: space-between; gap: var(--s-3); }
+.control label { color: var(--ink); }
+.control output { font-family: var(--mono); font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.control .hint { color: var(--ink-2); font-size: var(--step--2); line-height: 1.4; max-width: none; }
+
+input[type='range'] {
+  -webkit-appearance: none; appearance: none;
+  width: 100%; height: 2.25rem; background: transparent; cursor: pointer; margin: 0;
+}
+input[type='range']::-webkit-slider-runnable-track { height: 2px; background: var(--line); }
+input[type='range']::-moz-range-track { height: 2px; background: var(--line); }
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 1.05rem; height: 1.05rem; margin-top: calc(-0.525rem + 1px);
+  background: var(--ink); border: 0; border-radius: 50%;
+}
+input[type='range']::-moz-range-thumb { width: 1.05rem; height: 1.05rem; background: var(--ink); border: 0; border-radius: 50%; }
+input[type='range']:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.choice { display: flex; gap: 0; border: 1px solid var(--line); width: max-content; }
+.choice label { position: relative; }
+.choice input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.choice span { display: inline-flex; align-items: center; justify-content: center; min-width: 2.75rem; min-height: 2.75rem; padding: 0 var(--s-3); color: var(--ink-2); }
+.choice input:checked + span { background: var(--ink); color: var(--bg); }
+.choice input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.toggle { display: flex; align-items: center; gap: var(--s-3); cursor: pointer; color: var(--ink); min-height: 2.75rem; }
+.toggle input { width: 1.15rem; height: 1.15rem; accent-color: var(--accent); }
+
+.actions { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+
+.readings { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: var(--step--1); }
+.readings caption { text-align: left; color: var(--ink-2); padding-bottom: var(--s-3); }
+.readings th, .readings td { text-align: left; padding: var(--s-2) var(--s-4) var(--s-2) 0; border-bottom: 1px solid var(--line); }
+.readings thead th { color: var(--ink-2); font-weight: 600; }
+.readings td.n { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.readings tr.agreed th, .readings tr.agreed td { color: var(--ink); font-weight: 600; }
+
+.lab-notes { padding-block: clamp(3rem, 6vw, 5rem) clamp(4rem, 8vw, 7rem); border-top: 1px solid var(--line); row-gap: var(--s-6); }
+.lab-notes h2 { grid-column: 1 / span 4; font-size: var(--step-2); }
+.lab-notes .prose { grid-column: 6 / span 6; }
+
+@media (max-width: 56rem) {
+  .lab-head h1, .lab-head .lede, .instrument .stage, .instrument .controls, .lab-notes h2, .lab-notes .prose { grid-column: 1 / -1; }
+}

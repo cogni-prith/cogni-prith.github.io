@@ -1,0 +1,163 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '~/layouts/Base.astro';
+import { href } from '~/lib/url';
+import { longDate } from '~/lib/format';
+
+const pubs = (await getCollection('publications')).sort((a, b) => b.data.date.localeCompare(a.data.date));
+const groups = [
+  { type: 'peer-reviewed', title: 'Peer-reviewed' },
+  { type: 'under-review', title: 'Under review' },
+  { type: 'preprint', title: 'Preprints' },
+  { type: 'report', title: 'Reports' },
+  { type: 'software', title: 'Software' },
+] as const;
+
+const scholarly = pubs
+  .filter((p) => p.data.type === 'peer-reviewed')
+  .map((p) => ({
+    '@context': 'https://schema.org',
+    '@type': 'ScholarlyArticle',
+    headline: p.data.title,
+    author: p.data.authors.map((name) => ({ '@type': 'Person', name })),
+    datePublished: p.data.date,
+    isPartOf: { '@type': 'PublicationIssue', name: p.data.venue },
+    pagination: p.data.pages,
+    sameAs: p.data.doi ? `https://doi.org/${p.data.doi}` : undefined,
+    url: p.data.links[0]?.url,
+  }));
+---
+
+<Base
+  title="Publications"
+  description="Publications and other citable work by Prithwish Ghosh, including AjamiMorph (AbjadNLP workshop at EACL 2026)."
+  jsonLd={scholarly}
+>
+  <header class="page-head wrap grid">
+    <h1>Publications</h1>
+    <p class="intro">
+      Peer-reviewed work first, then reports and software. Each entry says which it is, and what my part was.
+    </p>
+  </header>
+
+  {
+    groups.map((g) => {
+      const items = pubs.filter((p) => p.data.type === g.type);
+      if (!items.length) return null;
+      return (
+        <section class="group wrap" aria-labelledby={`g-${g.type}`}>
+          <div class="grid">
+            <h2 id={`g-${g.type}`} class="group-title">{g.title}</h2>
+            <ol class="pubs">
+              {items.map((p) => (
+                <li class="pub" id={p.id}>
+                  <p class="meta type">{p.data.typeLabel}</p>
+                  <h3 class="title">{p.data.title}</h3>
+                  <p class="authors">
+                    {p.data.authors.map((a, i) => (
+                      <>
+                        {i > 0 && (i === p.data.authors.length - 1 ? ' and ' : ', ')}
+                        {a === p.data.self ? <strong>{a}</strong> : a}
+                      </>
+                    ))}
+                  </p>
+                  <p class="venue">
+                    <i>{p.data.venue}</i>
+                    {p.data.pages && <>, pages {p.data.pages}</>}. {longDate(p.data.date)}.
+                  </p>
+                  {(p.data.venueNote || p.data.presentation) && (
+                    <p class="meta">
+                      {p.data.venueNote}
+                      {p.data.venueNote && p.data.presentation && '. '}
+                      {p.data.presentation}.
+                    </p>
+                  )}
+                  <p class="summary">{p.data.summary}</p>
+                  {p.data.contribution && (
+                    <p class="meta">
+                      <strong>My part:</strong> {p.data.contribution}
+                    </p>
+                  )}
+                  <ul class="links">
+                    {p.data.research && (
+                      <li>
+                        <a href={href(`/research/${p.data.research}/`)}>Research notes</a>
+                      </li>
+                    )}
+                    {p.data.links.map((l) => (
+                      <li>
+                        <a href={l.url}>{l.label}</a>
+                      </li>
+                    ))}
+                  </ul>
+                  {p.data.bibtex && (
+                    <details class="bib">
+                      <summary>BibTeX</summary>
+                      <pre data-bibtex>{p.data.bibtex}</pre>
+                      <button class="button copy" type="button" data-copy hidden>Copy BibTeX</button>
+                    </details>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      );
+    })
+  }
+</Base>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+    if (!navigator.clipboard) continue;
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      const text = button.parentElement?.querySelector('[data-bibtex]')?.textContent ?? '';
+      try {
+        await navigator.clipboard.writeText(text);
+        button.textContent = 'Copied';
+      } catch {
+        button.textContent = 'Copy failed. Select the text above.';
+      }
+      setTimeout(() => (button.textContent = 'Copy BibTeX'), 2400);
+    });
+  }
+</script>
+
+<style>
+  .page-head { padding-block: clamp(2.5rem, 7vw, 6rem) clamp(2rem, 5vw, 4rem); row-gap: var(--s-5); align-items: end; }
+  .page-head h1 { grid-column: 1 / span 6; }
+  .intro { grid-column: 7 / span 5; font-size: var(--step-1); line-height: 1.45; color: var(--ink-2); }
+
+  .group { padding-bottom: clamp(3rem, 6vw, 5rem); }
+  .group .grid { border-top: 1px solid var(--line); padding-top: var(--s-6); row-gap: var(--s-5); }
+  .group-title { grid-column: 1 / span 3; font-size: var(--step-1); font-family: var(--sans); font-weight: 600; letter-spacing: 0; }
+  .pubs { grid-column: 4 / span 8; padding: 0; list-style: none; }
+  .pub { max-width: none; }
+  .pub + .pub { margin-top: var(--s-8); }
+  .title { margin-top: var(--s-2); font-size: var(--step-2); line-height: 1.22; max-width: 26em; }
+  .authors { margin-top: var(--s-3); }
+  .authors strong { font-weight: 600; }
+  .venue { margin-top: var(--s-1); color: var(--ink-2); }
+  .pub .meta { margin-top: var(--s-2); }
+  .type { margin-top: 0; }
+  .summary { margin-top: var(--s-4); }
+  .pub .links { margin-top: var(--s-4); }
+  .bib { margin-top: var(--s-4); font-family: var(--sans); font-size: var(--step--1); }
+  .bib summary { cursor: pointer; color: var(--accent); width: max-content; }
+  .bib pre {
+    margin-top: var(--s-3);
+    padding: var(--s-4);
+    background: var(--bg-raised);
+    font-size: var(--step--2);
+    line-height: 1.55;
+    max-width: 48rem;
+    overflow-x: auto;
+    white-space: pre;
+  }
+  .copy { margin-top: var(--s-3); }
+
+  @media (max-width: 56rem) {
+    .page-head h1, .intro, .group-title, .pubs { grid-column: 1 / -1; }
+  }
+</style>

@@ -1,0 +1,23 @@
+---
+import Base from '~/layouts/Base.astro';
+import { href } from '~/lib/url';
+---
+
+<Base title="Page not found" description="This page does not exist." noindex>
+  <section class="wrap grid lost">
+    <h1>Nothing measured here</h1>
+    <p>The page you asked for does not exist. It may have moved when the site was rebuilt.</p>
+    <ul class="links">
+      <li><a href={href('/')}>Home</a></li>
+      <li><a href={href('/research/')}>Research</a></li>
+      <li><a href={href('/publications/')}>Publications</a></li>
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .lost { padding-block: clamp(4rem, 12vw, 10rem); row-gap: var(--s-5); }
+  .lost > * { grid-column: 1 / span 8; }
+  .lost p { font-size: var(--step-1); color: var(--ink-2); }
+  @media (max-width: 56rem) { .lost > * { grid-column: 1 / -1; } }
+</style>

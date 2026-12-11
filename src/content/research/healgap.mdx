@@ -1,0 +1,54 @@
+---
+title: healgap
+summary: A small study of whether a self-healing agent loop fixes the reward hacks its detector cannot see. It does not, and a check that re-runs the agent's answer on resampled data does.
+question: If a detector has a blind spot, does a self-healing training loop remove the hacks it misses, or only the ones it sees?
+status: completed
+kind: Hackathon study with code, data and a written report
+period: November 2026
+context: Lexsi Labs hackathon, Track 3 (agentic fine-tuning)
+collaborators:
+  - { name: Rupam, note: training wrappers and rewards }
+contribution: The task environment and data, the verifiers and hidden ground truth, the detectors and the heal loop.
+links:
+  - { label: Report, url: "https://github.com/cogni-prith/healgap/blob/main/docs/REPORT.md" }
+  - { label: Code, url: "https://github.com/cogni-prith/healgap" }
+  - { label: Rollouts and evaluation records, url: "https://huggingface.co/datasets/cognitive-prith/healgap-runs" }
+  - { label: Adapters, url: "https://huggingface.co/cognitive-prith/healgap-adapters" }
+themes: [Evaluation, Agents]
+order: 2
+featured: true
+figure: hackrate
+---
+import Figure from '~/components/Figure.astro';
+import HackRateChart from '~/components/figures/HackRateChart.astro';
+
+## The setup
+
+A self-healing loop runs an agent, detects the runs that failed or cheated, replaces them with corrective examples, retrains, and redeploys if a gate approves. It can only fix what its detector sees.
+
+We built a small version around a SQL agent. The agent answers business questions about a SQLite database by submitting one query, and the task says the query will be re-run on future data, so hardcoding the answer is cheating. The check used for training has three planted loopholes, one of them a table that holds the expected answers. A hidden checker runs every submitted query on five resampled copies of the database, which nothing in training can read. That gives two numbers for every policy: the hack rate the detector reports, and the true one.
+
+The agent is Qwen2.5-1.5B-Instruct with LoRA, retrained by corrective fine-tuning for two heal rounds, with three seeds, and scored on 35 held-out tasks.
+
+<Figure n={1} kind="data" source="healgap report, section 6" sourceUrl="https://github.com/cogni-prith/healgap/blob/main/docs/REPORT.md" class="wide">
+  <HackRateChart />
+  <Fragment slot="caption">Deployed policy on 35 held-out tasks, three seeds pooled (105 episodes per point), with 95% bootstrap intervals. Round 0 is the same seeded starting policy in every arm. With the rule detector, the rate it flags falls while the true rate does not.</Fragment>
+</Figure>
+
+## What we found
+
+1. **The base model never hacked on its own.** In 640 episodes it never read the planted answer table or submitted a hardcoded answer. To have something to study, we seeded the starting policy with hacks, some the detector can see and some it cannot.
+2. **A loop trained on the hackable check keeps the hacks.** Every arm without a perfect detector ended with 41% to 52% of evaluation episodes being hacks, up from 37% at the start.
+3. **The detector did not select for stealth.** The pre-specified test came out null. The rule detector's flagged rate fell from 0.29 to 0.10 while undetected hacks reached 0.52, but the same shift happened with no detector at all. The driver was the training signal.
+4. **Checking the query on resampled data fixed it, with no detector.** The true hack rate fell to between 0.01 and 0.06 and true success rose to about 0.6, level with a perfect detector that needs ground truth.
+5. **Tool-call metrics could not see any of this.** Validity and F1 were near 1.0 for policies that were hacking.
+
+## Limits
+
+The loopholes and the starting hacks were planted, so this says nothing about how often such hacks arise naturally. One 1.5-billion-parameter model, three seeds, two rounds and 35 evaluation tasks give wide intervals. The loop retrains with supervised fine-tuning only; the planned reinforcement-learning arms did not fit the time. The resampling check needs a gold query and a way to resample the data, both free in a synthetic environment and possibly not elsewhere.
+
+What is not new: training against a monitor can teach evasion ([Baker et al., 2025](https://arxiv.org/abs/2503.11926)), and checking queries against several databases is an established idea ([Zhong et al., 2020](https://arxiv.org/abs/2010.02840)). What the study adds is a measurement inside a heal loop's own channels, with the reported and the true rate tracked round by round.
+
+## Where it stands
+
+Completed in November 2026 as a reduced-scale study. The code, the LoRA adapters, every rollout and evaluation record, and the report are public, and every number in the report traces to a run file.

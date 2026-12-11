@@ -1,0 +1,7 @@
+---
+/** Internal link for MDX content: adds the base path, so links work on a project site too. */
+import { href } from '~/lib/url';
+interface Props { href: string }
+---
+
+<a href={href(Astro.props.href)}><slot /></a>

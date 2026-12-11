@@ -1,0 +1,94 @@
+# Other work: shorter entries shown in the index on the research page.
+
+- id: satquery
+  title: SatQuery AI
+  year: "2026"
+  kind: Team project, Smart India Hackathon 2026 (ISRO problem statement SIH26167)
+  role: I built the machine learning layer.
+  summary: >-
+    An assistant for satellite imagery that answers questions with measurements, not
+    generated text. A language model only parses the question and words the answer; named
+    tools compute every number, and confidence is reported only as agreement between two
+    independent estimates. Exact match is 0.655 on RSVQA (200 questions) and 0.678 on CDVQA
+    test-1 (500 questions).
+  links:
+    - { label: Code and evaluation, url: "https://github.com/cogni-prith/Satquery" }
+  order: 1
+
+- id: flares
+  title: Solar flare nowcasting from Aditya-L1 X-ray data
+  year: "2026"
+  kind: ISRO Bharatiya Antariksh Hackathon 2026, problem statement 15
+  summary: >-
+    Fuses soft and hard X-ray light curves from the SoLEXS and HEL1OS instruments with GOES
+    flare labels. Nowcasting reaches a ROC-AUC of about 0.98. Forecasting 15 to 60 minutes
+    ahead stays near 0.60 to 0.63, and the experiments suggest X-ray features alone are close
+    to their limit. Calendar features were overfitting to one phase of the solar cycle, and
+    a spectral-hardness feature was a null result.
+  links:
+    - { label: Code and documentation, url: "https://github.com/cogni-prith/ISRO_Aditya_L1_Flare_Detector" }
+  order: 2
+
+- id: cell-tracking
+  title: Tracking dividing cells in 3D time-lapse microscopy
+  year: "2026"
+  kind: Kaggle competition, Biohub Cell Tracking During Development
+  summary: >-
+    A training-free pipeline that reconstructs cell lineages in zebrafish development.
+    Detection uses a difference of Gaussians that accounts for the coarser axial
+    resolution; tracking uses drift-corrected Hungarian matching and the geometry of
+    divisions. Includes a dependency-free reader for Blosc and Zstd compressed Zarr v3
+    volumes.
+  links: []
+  order: 3
+
+- id: rail
+  title: Rail traffic control with liquid graph networks and PPO
+  year: "2025–2026"
+  kind: Team project, InnovationStation-IR
+  role: Machine learning, with Rupam Neogi.
+  summary: >-
+    A discrete-event railway simulator built from station and track geodata, with
+    four-aspect colour-light signalling, absolute block sections, interlocking and
+    detection of signals passed at danger. A PPO controller uses a liquid graph neural
+    network, integrated with RK4, to reason over the network's structure.
+  links:
+    - { label: Code, url: "https://github.com/InnovationStation-IR/RailwayNetwork/tree/ai" }
+  order: 4
+
+- id: granite
+  title: A weak model as translator, an exact solver as reasoner
+  year: "2026"
+  kind: Short study
+  summary: >-
+    An 8B model answers 0.2% of a set of shift-note logic puzzles on its own. Asked
+    only to translate each clue into a small formula for an exact solver, it reaches 66.3%
+    macro exact match on the visible set, with ablations for every component and a note
+    that held-out wording will likely score lower.
+  links:
+    - { label: Code and results, url: "https://github.com/cogni-prith/granite-shift-notes-solver" }
+  order: 5
+
+- id: diffeqflux
+  title: A fix to ODE-RNN in DiffEqFlux.jl
+  year: "2026"
+  kind: Open-source contribution, SciML (Julia)
+  summary: >-
+    The ODE-RNN layer solved one ODE from the first hidden state across every time point,
+    so each output depended only on the first input and the current one. The fix evolves
+    each hidden state over the interval before the next input, following Rubanova et al.
+    (2019), with regression tests. Merged on 30 November 2026.
+  links:
+    - { label: "Pull request #1093", url: "https://github.com/SciML/DiffEqFlux.jl/pull/1093" }
+  order: 6
+
+- id: eduspark
+  title: EduSpark
+  year: "2024–2025"
+  kind: HackFest 2024
+  summary: >-
+    An education platform for rural students with a CNN crop-disease classifier, deployed
+    on Google Cloud.
+  links:
+    - { label: Code, url: "https://github.com/cogni-prith/EduSpark" }
+  order: 7

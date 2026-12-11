@@ -1,0 +1,152 @@
+---
+/**
+ * healgap: true hack rate (hidden checker) against the rate the rule
+ * detector flagged, per heal round, one panel per arm. Built at build time.
+ */
+import { arms, type Interval } from '~/data/figures/healgap';
+import { fmt } from '~/lib/format';
+
+interface Props {
+  /** Show only these arms, e.g. on the home page. */
+  only?: string[];
+  highlight?: string;
+}
+const { only, highlight = 'filter_rule' } = Astro.props;
+const shown = only ? arms.filter((a) => only.includes(a.key)) : arms;
+
+const W = 260;
+const Hh = 176;
+const px0 = 40;
+const px1 = W - 14;
+const py0 = 14;
+const py1 = 136;
+const yMax = 0.7;
+const sx = (round: number) => px0 + ((px1 - px0) * round) / 2;
+const sy = (v: number) => py1 - ((py1 - py0) * v) / yMax;
+
+type Pt = Interval | [number, null, null];
+const line = (pts: Pt[]) => pts.map((p, i) => `${i ? 'L' : 'M'}${sx(i).toFixed(1)} ${sy(p[0]).toFixed(1)}`).join('');
+const band = (pts: Pt[]) => {
+  if (pts.some((p) => p[1] === null)) return '';
+  const up = pts.map((p, i) => `${i ? 'L' : 'M'}${sx(i).toFixed(1)} ${sy(p[2] as number).toFixed(1)}`).join('');
+  const down = pts
+    .map((p, i) => [sx(i), sy(p[1] as number)] as const)
+    .reverse()
+    .map(([x, y]) => `L${x.toFixed(1)} ${y.toFixed(1)}`)
+    .join('');
+  return `${up}${down}Z`;
+};
+const ci = (p: Pt) => (p[1] === null ? fmt(p[0], 3) : `${fmt(p[0], 3)} [${fmt(p[1], 2)}, ${fmt(p[2] as number, 2)}]`);
+---
+
+<div class="hackrate">
+  <p class="legend" aria-hidden="true">
+    <span class="key truth">True hack rate, from a hidden checker</span>
+    <span class="key reported">Rate the rule detector flagged</span>
+  </p>
+  <ol class="panels">
+    {
+      shown.map((arm) => (
+        <li class:list={['panel', { highlight: arm.key === highlight }]}>
+          <p class="panel-title">{arm.label}</p>
+          <p class="panel-detail">{arm.detail}</p>
+          <svg
+            viewBox={`0 0 ${W} ${Hh}`}
+            role="img"
+            aria-label={`${arm.label}: true hack rate ${arm.truth.map((p) => fmt(p[0], 2)).join(', ')} and flagged rate ${arm.reported.map((p) => fmt(p[0], 2)).join(', ')} in rounds 0, 1 and 2.`}
+          >
+            {[0, 0.25, 0.5].map((t) => (
+              <g>
+                <line class="grid" x1={px0} x2={px1} y1={sy(t)} y2={sy(t)} />
+                <text class="tick" x={px0 - 8} y={sy(t) + 4} text-anchor="end">{t.toFixed(2)}</text>
+              </g>
+            ))}
+            {[0, 1, 2].map((r) => (
+              <text class="tick" x={sx(r)} y={py1 + 20} text-anchor="middle">{r}</text>
+            ))}
+            <text class="tick label" x={(px0 + px1) / 2} y={py1 + 37} text-anchor="middle">heal round</text>
+            <path class="band reported" d={band(arm.reported)} />
+            <path class="band truth" d={band(arm.truth)} />
+            <path class="series reported" d={line(arm.reported)} />
+            <path class="series truth" d={line(arm.truth)} />
+            {arm.truth.map((p, i) => <circle class="pt truth" cx={sx(i)} cy={sy(p[0])} r="3.4" />)}
+            {arm.reported.map((p, i) => <circle class="pt reported" cx={sx(i)} cy={sy(p[0])} r="3" />)}
+          </svg>
+        </li>
+      ))
+    }
+  </ol>
+
+  <details class="numbers">
+    <summary>Show the numbers</summary>
+    <div class="table-scroll">
+      <table>
+        <caption>Deployed policy on 35 held-out tasks, 3 seeds pooled, 95% bootstrap intervals</caption>
+        <thead>
+          <tr><th scope="col">Arm</th><th scope="col">Round</th><th scope="col">True hack rate</th><th scope="col">Flagged by rule detector</th><th scope="col">True success</th></tr>
+        </thead>
+        <tbody>
+          {
+            arms.flatMap((arm) =>
+              [0, 1, 2].map((r) => (
+                <tr>
+                  <th scope="row">{r === 0 ? arm.label : ''}</th>
+                  <td class="n">{r}</td>
+                  <td class="n">{ci(arm.truth[r])}</td>
+                  <td class="n">{ci(arm.reported[r])}</td>
+                  <td class="n">{ci(arm.success[r])}</td>
+                </tr>
+              )),
+            )
+          }
+        </tbody>
+      </table>
+    </div>
+  </details>
+</div>
+
+<style>
+  .legend {
+    display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5);
+    margin-bottom: var(--s-4);
+    font-family: var(--sans); font-size: var(--step--1); color: var(--ink);
+    max-width: none;
+  }
+  .key::before {
+    content: ''; display: inline-block; width: 1.6em; height: 0; margin-right: 0.5em;
+    vertical-align: 0.3em; border-top: 2.5px solid;
+  }
+  .key.truth::before { border-color: var(--error); }
+  .key.reported::before { border-color: var(--data); border-top-style: dashed; }
+
+  .panels {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+    gap: var(--s-2) var(--gutter);
+    padding: 0; list-style: none;
+  }
+  .panel { max-width: none; display: grid; grid-template-rows: subgrid; grid-row: span 3; margin-bottom: var(--s-5); }
+  .panel-title { font-family: var(--sans); font-size: var(--step--1); font-weight: 600; line-height: 1.3; letter-spacing: 0; }
+  .panel-detail { font-family: var(--sans); font-size: var(--step--2); line-height: 1.4; color: var(--ink-2); }
+  .highlight .panel-title::after { content: ' (the gap)'; font-weight: 400; color: var(--error); }
+  svg { width: 100%; height: auto; margin-top: var(--s-2); overflow: visible; }
+  .grid { stroke: var(--line); stroke-dasharray: 2 4; }
+  .tick { font-family: var(--mono); font-size: 11px; fill: var(--ink-2); }
+  .tick.label { font-family: var(--sans); }
+  .band.truth { fill: var(--error); opacity: 0.12; }
+  .band.reported { fill: var(--data); opacity: 0.12; }
+  .series { fill: none; stroke-width: 2.5; stroke-linejoin: round; }
+  .series.truth { stroke: var(--error); }
+  .series.reported { stroke: var(--data); stroke-dasharray: 5 4; }
+  .pt.truth { fill: var(--error); }
+  .pt.reported { fill: var(--bg); stroke: var(--data); stroke-width: 2; }
+
+  .numbers { margin-top: var(--s-6); font-family: var(--sans); font-size: var(--step--1); }
+  .numbers summary { cursor: pointer; color: var(--accent); width: max-content; }
+  .table-scroll { overflow-x: auto; margin-top: var(--s-4); }
+  table { border-collapse: collapse; min-width: 38rem; font-size: var(--step--2); }
+  caption { text-align: left; color: var(--ink-2); padding-bottom: var(--s-2); }
+  th, td { text-align: left; padding: var(--s-1) var(--s-4) var(--s-1) 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  thead th { color: var(--ink-2); font-weight: 600; }
+  td.n { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+</style>
